@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طبّقها | مواقع وتطبيقات ويب</title>
+<meta name="claude:search" content="موقع طبّقها لعمل المواقع وتطبيقات الويب حسب الطلب. أربع أقسام زي التطبيق، وأبيض أو أسود مع ليموني.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/config.js"></script>
+<script>if (window.FIREBASE_CONFIG.apiKey) document.documentElement.classList.add('wait');</script>
+</head>
+<body>
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wt" hidden><div class="wl">
+<div class="wlogo"><svg class="bulb" viewBox="0 0 300 390" aria-hidden="true"><path d="M150 20 C70 20 20 80 20 148 C20 200 50 228 76 258 C90 274 96 288 96 302 H204 C204 288 210 274 224 258 C250 228 280 200 280 148 C280 80 230 20 150 20 Z" fill="#C9F25B"/><rect x="96" y="320" width="108" height="26" rx="13" fill="currentColor"/><rect x="116" y="362" width="68" height="24" rx="12" fill="currentColor"/><path d="M108 110 L68 150 L108 190 M192 110 L232 150 L192 190 M168 96 L132 204" fill="none" stroke="#17182E" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>طبّقها</div>
+<div class="wtext"><h1 id="wt">تطبيق خاص لشغلك.</h1><p>احكيلنا فكرتك، ومنعملها موقع أو تطبيق ويب.</p></div>
+<div class="wstage" aria-hidden="true"><div class="wph" id="wph"><b>صالونك</b><div class="whead">احجز موعدك</div><div class="wrow"><span>قص شعر</span><span>10:00</span></div><div class="wrow"><span>صبغة</span><span>12:30</span></div><div class="wrow"><span>تسريحة</span><span>4:00</span></div></div></div>
+</div>
+<section class="ws wsw"><div class="wstick"><h2>ومش بس صالونات.</h2><div class="wph2" id="wph2" aria-hidden="true"></div><p class="wcap" id="wcap"></p></div></section>
+<section class="ws waq" data-p><h2>هاد من تصميمنا.</h2><p>عقارب: تطبيق بينظّم مجموعة الساعات ومواعيد صيانتها.</p><div class="wpair"><img id="wa1" alt="الشاشة الرئيسية في عقارب"><img id="wa2" alt="قائمة الساعات في عقارب"></div></section>
+<section class="ws whow" data-p><h2>من الفكرة للتسليم.</h2><ol id="wsteps"></ol></section>
+<section class="ws wend"><svg class="bulb" viewBox="0 0 300 390" aria-hidden="true"><path d="M150 20 C70 20 20 80 20 148 C20 200 50 228 76 258 C90 274 96 288 96 302 H204 C204 288 210 274 224 258 C250 228 280 200 280 148 C280 80 230 20 150 20 Z" fill="#C9F25B"/><rect x="96" y="320" width="108" height="26" rx="13" fill="currentColor"/><rect x="116" y="362" width="68" height="24" rx="12" fill="currentColor"/><path d="M108 110 L68 150 L108 190 M192 110 L232 150 L192 190 M168 96 L132 204" fill="none" stroke="#17182E" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>هلأ دورك.</h2><p>ابعتلنا فكرتك، ولو بسطرين.</p></section>
+<div class="wact"><button type="button" class="btn" id="signin">ادخل بحساب Google</button><button type="button" id="skip">اتفرّج أول</button><p id="wmsg" role="status"></p></div>
+</div>
+<div id="app">
+<header><div class="logo"><svg class="bulb" viewBox="0 0 300 390" aria-hidden="true"><path d="M150 20 C70 20 20 80 20 148 C20 200 50 228 76 258 C90 274 96 288 96 302 H204 C204 288 210 274 224 258 C250 228 280 200 280 148 C280 80 230 20 150 20 Z" fill="#C9F25B"/><rect x="96" y="320" width="108" height="26" rx="13" fill="currentColor"/><rect x="116" y="362" width="68" height="24" rx="12" fill="currentColor"/><path d="M108 110 L68 150 L108 190 M192 110 L232 150 L192 190 M168 96 L132 204" fill="none" stroke="#17182E" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>طبّقها</div><button type="button" id="mode" class="btn line"></button>
+<button type="button" id="signout" class="btn line" hidden>تسجيل خروج</button>
+<nav class="tabs" aria-label="الأقسام"><button type="button" data-p="0">فكرتك</button><button type="button" data-p="1">شغلنا</button><button type="button" data-p="2">كيف منشتغل</button><button type="button" data-p="3">ابعت فكرتك</button></nav></header>
+<main>
+<section class="page"><div class="in two"><div>
+<h2>شو شغلك؟</h2><p>اختار، وشوف كيف ممكن تطلع شاشتك.</p>
+<div class="pick" role="group" aria-label="نوع الشغل"><button type="button" data-k="shop">محل</button><button type="button" data-k="salon">صالون</button><button type="button" data-k="food">مطعم</button><button type="button" data-k="other">شيء آخر</button></div>
+<div id="otherBox" hidden><label for="o">شو هو؟</label><input id="o" maxlength="30" placeholder="مثلاً: عيادة، نادي، مكتب عقاري"></div>
+<button class="btn" type="button" data-p="3">ابعت فكرتك</button></div>
+<div style="display:grid"><div class="phone"><div class="scr" id="scr"></div></div></div></div></section>
+<section class="page" hidden><div class="in two"><div><h2>عقارب</h2><p>تطبيق من تصميمنا بينظّم مجموعة الساعات ومواعيد صيانتها، وبيشتغل من المتصفح.</p><a class="btn" href="https://aqareb-bil.pages.dev">جرّب عقارب</a></div><div class="shots"><img src="images/aqareb-home.webp" width="520" height="1097" alt="الشاشة الرئيسية في عقارب"><img src="images/aqareb-list.webp" width="520" height="1097" alt="قائمة الساعات في عقارب"></div></div></section>
+<section class="page" hidden><div class="in"><div class="mid"><h2>كيف منشتغل</h2><div class="bar"><i id="fill"></i></div><div class="step" id="step" aria-live="polite"></div><div class="bar" style="visibility:hidden;margin:8px 0"></div><div class="ctl"><button class="btn line" type="button" id="prev">السابق</button><button class="btn" type="button" id="next">التالي</button></div></div></div></section>
+<section class="page" hidden><div class="in"><form id="f" class="mid"><h2>شو فكرتك؟</h2>
+<label for="n">اسمك</label><input id="n" name="name" required autocomplete="name">
+<label for="c">رقم واتساب أو إيميل</label><input id="c" name="contact" required>
+<label for="m">فكرتك</label><textarea id="m" name="message" rows="4" required></textarea>
+<button class="btn" id="go">ابعت الفكرة</button><p id="msg" role="status"></p></form></div></section>
+</main>
+</div>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/story.js"></script>
+</body>
+</html>
