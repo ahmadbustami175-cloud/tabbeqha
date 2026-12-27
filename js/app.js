@@ -15,14 +15,15 @@ function paint() {
 $('#mode').onclick = () => { saved = paint() === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('mode', saved); } catch (e) {} paint(); };
 media.addEventListener('change', paint);
 const cur = { p: 0, k: 'shop' };
-const hl = (a, b) => '<div class="hl">' + tx(a, 'b') + tx(b) + '</div>';
-const row = (a, v) => '<div class="row">' + tx(a) + '<i' + (STRINGS[v] ? ' data-t="' + v + '">' + esc(T(v)) : '>' + v) + '</i></div>';
-const cta = k => tx(k, 'div', 'cta');
+const title = k => tx(k, 'b', 'ios-title');
+const hl = (a, b) => '<div class="ios-card">' + tx(a, 'b') + tx(b) + '</div>';
+const row = (a, v) => '<div class="ios-row">' + tx(a) + '<i' + (STRINGS[v] ? ' data-t="' + v + '">' + esc(T(v)) : '>' + v) + '</i></div>';
+const cta = k => tx(k, 'div', 'ios-cta');
 const screens = {
- shop: () => [tx('s.shop', 'b'), hl('s.new', 's.browse'), row('s.shirt', '12$'), row('s.shoe', '30$'), row('s.bag', '18$'), cta('s.wa')],
- salon: () => [tx('w.salon', 'b'), hl('w.book', 's.pick'), row('w.cut', '10:00'), row('w.dye', '12:30'), row('w.style', '4:00'), cta('s.confirm')],
- other: () => ['<b id="oname" data-t="s.other">' + esc(T('s.other')) + '</b>', hl('s.fit', 's.screens'), row('s.services', 's.sorted'), row('s.orders', 's.onep'), cta('s.contact')],
- food: () => [tx('s.food', 'b'), hl('s.menu', 's.prices'), row('s.dish', 's.avail'), row('s.grill', 's.avail'), row('s.sweet', 's.out'), cta('s.send')]
+ shop: () => [title('s.shop'), hl('s.new', 's.browse'), row('s.shirt', '12$'), row('s.shoe', '30$'), row('s.bag', '18$'), cta('s.wa')],
+ salon: () => [title('w.salon'), hl('w.book', 's.pick'), row('w.cut', '10:00'), row('w.dye', '12:30'), row('w.style', '4:00'), cta('s.confirm')],
+ other: () => ['<b class="ios-title" id="oname" data-t="s.other">' + esc(T('s.other')) + '</b>', hl('s.fit', 's.screens'), row('s.services', 's.sorted'), row('s.orders', 's.onep'), cta('s.contact')],
+ food: () => [title('s.food'), hl('s.menu', 's.prices'), row('s.dish', 's.avail'), row('s.grill', 's.avail'), row('s.sweet', 's.out'), cta('s.send')]
 };
 function pick(k) {
   cur.k = k;

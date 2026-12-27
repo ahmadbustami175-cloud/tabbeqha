@@ -5,7 +5,7 @@
   const shots = document.querySelectorAll('.shots img'); q('#wa1').src = shots[0].src; q('#wa2').src = shots[1].src;
   const list = () => q('#wsteps').innerHTML = STEPS.map((n, i) => `<li><i>${n}</i>${tx('st' + n + '.t', 'h3')}${tx('st' + n + '.d', 'p')}</li>`).join('');
   list();
-  const view = (n, h, rows, go) => tx(n, 'b') + tx(h, 'div', 'whead') + rows.map(r => `<div class="wrow">${tx(r[0])}<span>${r[1]}</span></div>`).join('') + tx(go, 'div', 'wgo');
+  const view = (n, h, rows, go) => tx(n, 'b', 'ios-title') + '<div class="ios-card">' + tx(h, 'b') + '</div>' + rows.map(r => `<div class="ios-row">${tx(r[0])}<i>${r[1]}</i></div>`).join('') + tx(go, 'div', 'ios-cta');
   const kinds = [
     ['c.shop', () => view('s.shop', 's.new', [['s.shirt','12$'],['s.shoe','30$'],['s.bag','18$']], 's.wa')],
     ['c.food', () => view('s.food', 'c.table', [['c.burger','5$'],['c.pizza','8$'],['c.juice','2$']], 's.send')],
