@@ -208,3 +208,6 @@ header .install:not([hidden])~.lang{margin-inline-start:0}
  .ios.wph2{--w:min(200px,calc((100vh - 84px) * .483));--w:min(200px,calc((100dvh - 84px) * .483))}
  .wend{min-height:calc(100% - 64px)}
 }
+@media(min-width:820px) and (min-height:501px){.wl{grid-template-areas:"logo logo" ". phone" "text phone" ". phone"}}
+@media(max-height:500px){.ios.try{--w:190px}}
+@media(max-height:520px) and (orientation:portrait){.wph .ios-row:nth-of-type(n+3),.wph2 .ios-row:nth-of-type(n+3){display:none}}

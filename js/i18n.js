@@ -52,7 +52,7 @@ function applyText() {
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = T(e.dataset.t));
   document.querySelectorAll('[data-tp]').forEach(e => e.placeholder = T(e.dataset.tp));
   document.querySelectorAll('[data-ta]').forEach(e => e.alt = T(e.dataset.ta));
-  document.querySelectorAll('.lang').forEach(b => { b.textContent = I18N.lang === 'ar' ? 'EN' : 'عربي'; b.lang = I18N.lang === 'ar' ? 'en' : 'ar'; });
+  document.querySelectorAll('.lang').forEach(b => { b.textContent = I18N.lang === 'ar' ? (b.closest('.wlogo') ? 'English' : 'EN') : 'عربي'; b.lang = I18N.lang === 'ar' ? 'en' : 'ar'; });
 }
 function redraw() { applyText(); dispatchEvent(new Event('langchange')); }
 document.addEventListener('click', e => {
