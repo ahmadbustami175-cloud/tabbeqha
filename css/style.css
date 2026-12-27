@@ -196,3 +196,15 @@ header .install:not([hidden])~.lang{margin-inline-start:0}
 #ioshelp .btn{width:100%;justify-content:center}
 @media(max-width:360px){header{gap:6px;padding-inline:10px}header .install,header .lang,header #mode{padding-inline:8px}}
 @media(max-width:360px){header .logo,.wlogo{font-size:17px;gap:5px}header .logo .bulb,.wlogo .bulb{width:19px}header{gap:4px;padding-inline:8px}header .install,header .lang,header #mode{padding-inline:6px;font-size:12px;min-width:0;border-radius:11px}.wlogo .install,.wlogo .lang{padding-inline:8px}}
+/* موبايل بالعرض: الشاشة قصيرة، فالنص جنب التلفون والأزرار جنب بعض */
+@media(orientation:landscape) and (max-height:500px){
+ .wl{height:calc(100% - 64px);max-width:860px;padding-block:8px;gap:4px 28px;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"logo phone" "text phone"}
+ .wtext{align-self:center}.wtext h1{font-size:clamp(26px,5vw,38px)}.wtext p{font-size:14px;line-height:1.5}
+ .wlogo .lang,.wlogo .install{margin-block:0}
+ .wact{height:64px;flex-direction:row;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 16px;padding-top:6px!important}
+ .wact>*{width:auto;margin-inline:0}.wact .btn{min-height:46px;padding-inline:26px}.wact #wmsg:empty{display:none}
+ .wstick{height:calc(100vh - 64px);height:calc(100dvh - 64px);display:grid;grid-template-columns:auto auto;grid-template-areas:"title phone" "cap phone";align-content:center;justify-content:center;align-items:center;gap:6px 36px}
+ .wstick h2{grid-area:title;align-self:end;max-width:320px}.wstick .story-phone{grid-area:phone}.wstick .wcap{grid-area:cap;align-self:start}
+ .ios.wph2{--w:min(200px,calc((100vh - 84px) * .483));--w:min(200px,calc((100dvh - 84px) * .483))}
+ .wend{min-height:calc(100% - 64px)}
+}

@@ -8,6 +8,8 @@ function paint() {
   const m = saved || (media.matches ? 'dark' : 'light'), r = document.documentElement.style;
   ['--bg','--fg','--soft','--line','--ac','--on','--field'].forEach((k, j) => r.setProperty(k, THEMES[m][j]));
   r.colorScheme = m;
+  // صور عقارب بنفس وضع الموقع
+  document.querySelectorAll('img[data-shot]').forEach(i => { const src = 'images/aqareb-' + i.dataset.shot + (m === 'dark' ? '' : '-light') + '.webp'; if (i.getAttribute('src') !== src) i.setAttribute('src', src); });
   const label = m === 'dark' ? 'mode.light' : 'mode.dark';
   $('#mode').dataset.t = label; $('#mode').textContent = T(label);
   return m;
