@@ -13,7 +13,7 @@ const STRINGS = {
   'other.q': ['شو هو؟', 'What is it?'], 'other.ph': ['مثلاً: عيادة، نادي، مكتب عقاري', 'e.g. clinic, gym, real estate office'], 'other.msg': ['بدي موقع أو تطبيق لـ ', 'I want a website or app for '],
   'aq.title': ['عقارب', 'Aqareb'], 'aq.desc': ['تطبيق من تصميمنا بينظّم مجموعة الساعات ومواعيد صيانتها، وبيشتغل من المتصفح.', 'An app we designed that organizes a watch collection and its service dates, right in the browser.'],
   'aq.try': ['جرّب عقارب', 'Try Aqareb'], 'aq.alt1': ['الشاشة الرئيسية في عقارب', 'Aqareb home screen'], 'aq.alt2': ['قائمة الساعات في عقارب', 'Aqareb watch list'], 'p.try': ['افتح المشروع', 'Open project'],
-  'how.title': ['كيف منشتغل', 'How we work'], 'how.price': ['الأسعار بتبدأ من 60$ حسب المشروع.', 'Prices start at $60, depending on the project.'],
+  'how.title': ['كيف منشتغل', 'How we work'], 'how.price': ['الأسعار بتبدأ من 50$ حسب المشروع.', 'Prices start at $50, depending on the project.'],
   'st1.t': ['بتبعت فكرتك', 'Send your idea'], 'st1.d': ['من الفورم، ولو بسطرين.', 'Use the form, even two lines.'],
   'st2.t': ['منتفق', 'We agree'], 'st2.d': ['على السعر والمدة قبل أي شغل.', 'On price and timing before any work.'],
   'st3.t': ['بتشوف نموذج', 'You see a sample'], 'st3.d': ['شاشة وحدة، ببلاش.', 'One screen, free.'],
