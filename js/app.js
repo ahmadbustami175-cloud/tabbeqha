@@ -55,9 +55,10 @@ $('#f').onsubmit = async e => {
   if (!WEB3FORMS_KEY) { msg.textContent = 'الإرسال لسا مش مربوط، فالفكرة ما انبعتت.'; return; }
   $('#go').disabled = true; msg.textContent = 'عم نبعت...';
   try {
-    const data = new FormData(f); data.append('access_key', WEB3FORMS_KEY);
-    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
-    if (!(await res.json()).success) throw 0;
+    const data = new FormData(f), idea = Object.fromEntries(data); data.append('access_key', WEB3FORMS_KEY);
+    // الإيميل (Web3Forms) ولوحة التحكم (Firestore): بيكفي واحد منهم يزبط
+    const mail = fetch('https://api.web3forms.com/submit', { method: 'POST', body: data }).then(r => r.json()).then(j => j.success === true).catch(() => false);
+    if (!(await Promise.all([mail, window.saveRequest(idea)])).includes(true)) throw 0;
     f.reset(); msg.textContent = 'وصلتنا فكرتك، منرجعلك قريب.';
   } catch (err) { msg.textContent = 'ما انبعتت. جرّب كمان مرة.'; }
   $('#go').disabled = false;

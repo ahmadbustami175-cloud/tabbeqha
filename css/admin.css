@@ -1,0 +1,21 @@
+:root{--bg:#fff;--fg:#17182E;--soft:#F3F4F7;--line:#dfe0e8;--ac:#C9F25B;--on:#17182E}
+@media(prefers-color-scheme:dark){:root{--bg:#0B0B0D;--fg:#F5F5F2;--soft:#18181C;--line:#303036;--on:#111;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font:300 15px/1.8 Alexandria,Tahoma,sans-serif;max-width:760px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+h1{font-size:24px;font-weight:800}
+h2{font-size:17px;font-weight:800}
+button,select,.act{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer}
+.act{display:inline-flex;align-items:center;text-decoration:none}
+:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+button.main,button[aria-pressed=true],.act{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:800}
+#gate{text-align:center;padding-top:20vh;display:grid;gap:16px;justify-items:center}
+#filters{display:flex;flex-wrap:wrap;gap:8px}
+#msg{margin:12px 0}
+#list{list-style:none;display:grid;gap:12px}
+#list li{background:var(--soft);border-radius:16px;padding:16px;display:grid;gap:8px;overflow-wrap:anywhere}
+#list time{font-size:12px;opacity:.75}
+#list .text{white-space:pre-wrap}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row .del{margin-inline-start:auto}

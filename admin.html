@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>طبّقها | لوحة التحكم</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;800&display=swap">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<header>
+  <h1>لوحة التحكم</h1>
+  <button type="button" id="out" hidden>تسجيل خروج</button>
+</header>
+<main>
+  <section id="gate">
+    <p id="gmsg" role="status">عم يتحمّل...</p>
+    <button type="button" id="in" class="main" hidden>ادخل بحساب Google</button>
+  </section>
+  <section id="board" hidden>
+    <div id="filters" role="group" aria-label="تصفية الطلبات"></div>
+    <p id="msg" role="status"></p>
+    <ul id="list"></ul>
+  </section>
+</main>
+<script src="js/config.js"></script>
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>
