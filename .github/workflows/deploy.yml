@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: 22
       - name: جهّز ملفات الموقع بس
-        run: mkdir dist && cp -r index.html admin.html _worker.js css js images dist/
+        run: mkdir dist && cp -r index.html admin.html _worker.js manifest.webmanifest css js images icons dist/
       - name: ارفع بـ Wrangler
         run: npx --yes wrangler@4 pages deploy dist --project-name=tabbeqha --branch=main
         env:

@@ -183,3 +183,16 @@ body:has(#welcome:not([hidden])) .adminbar{bottom:128px}
 .ios-status{font-size:max(9px,5.6cqw)}
 .wl{min-height:0}
 @media(max-width:819px) and (max-height:760px){.wl{padding-top:12px;gap:6px}.wtext h1{font-size:clamp(28px,8.4vw,40px);margin:0}.wtext p{font-size:14px;line-height:1.5}}
+.install{min-height:40px;padding:0 12px;font:800 13px/1 Alexandria,Tahoma,sans-serif;white-space:nowrap;cursor:pointer}
+.install[hidden]{display:none}
+header .install{margin-inline-start:auto;border-radius:14px}
+header .install:not([hidden])~.lang{margin-inline-start:0}
+.wlogo .install{margin-inline-start:auto;margin-block:-9px;background:none;color:var(--fg);border:2px solid var(--line);border-radius:12px}
+.wlogo .install:not([hidden])~.lang{margin-inline-start:0}
+#ioshelp{margin:auto;position:fixed;inset:0;height:fit-content;box-sizing:border-box;width:min(92vw,360px);border:2px solid var(--line);border-radius:20px;background:var(--bg);color:var(--fg);padding:20px;font:500 15px/1.9 Alexandria,Tahoma,sans-serif}
+#ioshelp::backdrop{background:rgba(0,0,0,.55)}
+#ioshelp h2{margin:0 0 8px;font-size:18px;line-height:1.6}
+#ioshelp ol{margin:0 0 14px;padding-inline-start:22px}
+#ioshelp .btn{width:100%;justify-content:center}
+@media(max-width:360px){header{gap:6px;padding-inline:10px}header .install,header .lang,header #mode{padding-inline:8px}}
+@media(max-width:360px){header .logo,.wlogo{font-size:17px;gap:5px}header .logo .bulb,.wlogo .bulb{width:19px}header{gap:4px;padding-inline:8px}header .install,header .lang,header #mode{padding-inline:6px;font-size:12px;min-width:0;border-radius:11px}.wlogo .install,.wlogo .lang{padding-inline:8px}}

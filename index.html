@@ -7,12 +7,18 @@
 <meta name="claude:search" content="موقع طبّقها لعمل المواقع وتطبيقات الويب حسب الطلب. أربع أقسام زي التطبيق، وأبيض أو أسود مع ليموني.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="طبّقها">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0e" media="(prefers-color-scheme: dark)">
 <script src="js/config.js"></script>
 <script>if (window.FIREBASE_CONFIG.apiKey) document.documentElement.classList.add('wait');</script>
 </head>
 <body>
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wt" hidden><div class="wl">
-<div class="wlogo"><svg class="bulb" viewBox="0 0 300 390" aria-hidden="true"><path d="M150 20 C70 20 20 80 20 148 C20 200 50 228 76 258 C90 274 96 288 96 302 H204 C204 288 210 274 224 258 C250 228 280 200 280 148 C280 80 230 20 150 20 Z" fill="#C9F25B"/><rect x="96" y="320" width="108" height="26" rx="13" fill="currentColor"/><rect x="116" y="362" width="68" height="24" rx="12" fill="currentColor"/><path d="M108 110 L68 150 L108 190 M192 110 L232 150 L192 190 M168 96 L132 204" fill="none" stroke="#17182E" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="brand">طبّقها</span><button type="button" class="lang"></button></div>
+<div class="wlogo"><svg class="bulb" viewBox="0 0 300 390" aria-hidden="true"><path d="M150 20 C70 20 20 80 20 148 C20 200 50 228 76 258 C90 274 96 288 96 302 H204 C204 288 210 274 224 258 C250 228 280 200 280 148 C280 80 230 20 150 20 Z" fill="#C9F25B"/><rect x="96" y="320" width="108" height="26" rx="13" fill="currentColor"/><rect x="116" y="362" width="68" height="24" rx="12" fill="currentColor"/><path d="M108 110 L68 150 L108 190 M192 110 L232 150 L192 190 M168 96 L132 204" fill="none" stroke="#17182E" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="brand">طبّقها</span><button type="button" class="install" data-t="install" hidden>تثبيت</button><button type="button" class="lang"></button></div>
 <div class="wtext"><h1 id="wt" data-t="w.title">شغلك يستاهل تطبيق.</h1><p data-t="w.sub">احكيلنا فكرتك، ومنعملها موقع أو تطبيق ويب.</p></div>
 <div class="wstage" aria-hidden="true"><div class="ios wph"><div class="ios-screen"><div class="ios-status" dir="ltr"><span>9:41</span><i class="ios-island"></i><svg viewBox="0 0 46 14" aria-hidden="true"><path d="M0 9h3v4H0zM5 7h3v6H5zM10 4h3v9h-3zM15 1h3v12h-3z"/><rect x="24" y="2" width="18" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="26" y="4" width="12" height="6" rx="1.5"/><path d="M43.5 5h1.5v4h-1.5z"/></svg></div><div class="ios-body" id="wph"><b class="ios-title" data-t="w.salon">صالونك</b><div class="ios-card"><b data-t="w.book">احجز موعدك</b></div><div class="ios-row"><span data-t="w.cut">قص شعر</span><i>10:00</i></div><div class="ios-row"><span data-t="w.dye">صبغة</span><i>12:30</i></div><div class="ios-row"><span data-t="w.style">تسريحة</span><i>4:00</i></div><div class="ios-cta" data-t="s.confirm">ثبّت الحجز</div></div><i class="ios-home"></i></div></div></div>
 </div>
@@ -23,7 +29,7 @@
 <div class="wact"><button type="button" class="btn" id="skip" data-t="skip">شوف كيف بيطلع تطبيقك</button><button type="button" id="signin" data-t="signin">ادخل بحساب Google</button><p id="wmsg" role="status"></p></div>
 </div>
 <div id="app">
-<header><div class="logo"><svg class="bulb" viewBox="0 0 300 390" aria-hidden="true"><path d="M150 20 C70 20 20 80 20 148 C20 200 50 228 76 258 C90 274 96 288 96 302 H204 C204 288 210 274 224 258 C250 228 280 200 280 148 C280 80 230 20 150 20 Z" fill="#C9F25B"/><rect x="96" y="320" width="108" height="26" rx="13" fill="currentColor"/><rect x="116" y="362" width="68" height="24" rx="12" fill="currentColor"/><path d="M108 110 L68 150 L108 190 M192 110 L232 150 L192 190 M168 96 L132 204" fill="none" stroke="#17182E" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="brand">طبّقها</span></div><button type="button" class="lang btn line"></button><button type="button" id="mode" class="btn line"></button>
+<header><div class="logo"><svg class="bulb" viewBox="0 0 300 390" aria-hidden="true"><path d="M150 20 C70 20 20 80 20 148 C20 200 50 228 76 258 C90 274 96 288 96 302 H204 C204 288 210 274 224 258 C250 228 280 200 280 148 C280 80 230 20 150 20 Z" fill="#C9F25B"/><rect x="96" y="320" width="108" height="26" rx="13" fill="currentColor"/><rect x="116" y="362" width="68" height="24" rx="12" fill="currentColor"/><path d="M108 110 L68 150 L108 190 M192 110 L232 150 L192 190 M168 96 L132 204" fill="none" stroke="#17182E" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="brand">طبّقها</span></div><button type="button" class="install btn line" data-t="install" hidden>تثبيت</button><button type="button" class="lang btn line"></button><button type="button" id="mode" class="btn line"></button>
 <button type="button" id="signout" class="btn line" hidden data-t="signout">تسجيل خروج</button>
 <nav class="tabs" aria-label="الأقسام"><button type="button" data-p="0" data-t="tab.idea">جرّب</button><button type="button" data-p="1" data-t="tab.work">شغلنا</button><button type="button" data-p="2" data-t="tab.how">كيف منشتغل</button><button type="button" data-p="3" data-t="tab.send">ابعت فكرتك</button></nav></header>
 <main>
@@ -49,5 +55,7 @@
 <script src="js/story.js"></script>
 <script src="js/content.js"></script>
 <script src="js/edit.js"></script>
+<dialog id="ioshelp" aria-labelledby="iost"><h2 id="iost" data-t="install.title">ثبّت طبّقها على موبايلك</h2><ol><li data-t="install.s1">اكبس زر المشاركة بالمتصفح.</li><li data-t="install.s2">اختار "إضافة إلى الشاشة الرئيسية".</li><li data-t="install.s3">اكبس "إضافة".</li></ol><form method="dialog"><button class="btn" data-t="install.ok">تمام</button></form></dialog>
+<script src="js/install.js"></script>
 </body>
 </html>

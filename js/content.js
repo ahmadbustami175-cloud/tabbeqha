@@ -14,7 +14,7 @@
       const add = (tag, content) => { const e = document.createElement(tag); e.textContent = content; text.append(e); return e; };
       add('h2', pick(p, 'name'));
       add('p', pick(p, 'desc'));
-      if (/^https?:\/\//i.test(p.url)) { const a = add('a', T('p.try')); a.className = 'btn'; a.href = p.url; a.dataset.t = 'p.try'; }
+      if (/^https?:\/\//i.test(p.url)) { const a = add('a', T('p.try') + ' ' + pick(p, 'name')); a.className = 'btn'; a.href = p.url; }
       box.append(text);
       if (p.has_image) {
         const img = document.createElement('img');
