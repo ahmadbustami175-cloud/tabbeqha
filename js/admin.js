@@ -63,7 +63,7 @@ try {
       };
       actions.append(pick, del);
       const when = r.createdAt ? r.createdAt.toDate().toLocaleString('ar', { dateStyle: 'medium', timeStyle: 'short' }) : '';
-      li.append(el('h2', r.name), el('time', when), el('div', r.contact), el('p', r.message, 'text'), actions);
+      li.append(el('h2', r.name), el('time', when), Object.assign(el('div', r.contact, 'contact'), { dir: 'ltr' }), el('p', r.message, 'text'), actions);
       return li;
     }));
   };
