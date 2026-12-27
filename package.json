@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "esbuild server/index.js --bundle --format=esm --platform=neutral --main-fields=module,main --conditions=workerd,import --outfile=_worker.js" },
+  "dependencies": { "@neondatabase/serverless": "^1.0.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

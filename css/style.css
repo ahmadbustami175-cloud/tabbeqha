@@ -129,3 +129,34 @@ header{padding:10px 16px}
 .wact #wmsg{min-height:0;line-height:1.2}
 @media(min-width:820px){.wl{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto 1fr;grid-template-areas:"logo phone" ". phone" "text phone" ". phone"}.wtext{align-self:center}.ws{max-width:640px}.wsw{max-width:640px}}
 @media(prefers-reduced-motion:reduce){.wstage{opacity:1;transform:none}.wpair img{transform:rotate(var(--r));opacity:1}#wsteps li{opacity:1;transform:none;transition:none}.wph2.swap>*{animation:none}.wend .bulb path:first-child{fill:var(--ac)}.wend .bulb{opacity:1;transform:none;transition:none}}
+
+/* زر اللغة */
+.lang{min-height:40px;min-width:44px;padding:0 12px;font:800 13px/1 Alexandria,Tahoma,sans-serif;white-space:nowrap}
+header .lang{margin-inline-start:auto;border-radius:14px}
+header #mode{margin-inline-start:0}
+.wlogo .lang{margin-inline-start:auto;margin-block:-9px;background:none;color:var(--fg);border:2px solid var(--line);border-radius:12px;cursor:pointer}
+@media(max-width:420px){header{gap:8px}header:has(#signout:not([hidden])) .logo span{display:none}}
+/* إنجليزي (من اليسار لليمين) */
+[dir=ltr] .step{text-align:left;border-radius:48px 12px 12px 12px}
+[dir=ltr] .step.enter{animation-name:reveal-ltr}
+@keyframes reveal-ltr{from{clip-path:inset(0 100% 0 0);transform:translateX(50px)}to{clip-path:inset(0 0 0 0);transform:none}}
+[dir=ltr] .bar i{transform-origin:left}
+[dir=ltr] .wpair,[dir=ltr] .shots{direction:rtl}
+/* المشاريع المضافة */
+.page.many{align-content:start;gap:56px}
+.proj .btn{margin-top:0}
+.proj p{white-space:pre-line}
+.pimg{justify-self:center;max-width:100%;max-height:60vh;border-radius:18px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.22))}
+/* أدوات صاحب الموقع */
+.adminbar{position:fixed;z-index:60;bottom:12px;left:12px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 24px);padding:6px;background:var(--soft);border:2px solid var(--line);border-radius:16px}
+.adminbar button,.adminbar a,.acts button,dialog.admin button{font:500 13px/1.4 Alexandria,Tahoma,sans-serif;color:var(--fg);background:var(--bg);border:2px solid var(--line);border-radius:10px;min-height:38px;padding:4px 12px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.adminbar button[aria-pressed=true],dialog.admin button.main{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:800}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+body.editing [data-t],body.editing [data-tp]{outline:2px dashed var(--fg);outline-offset:1px;cursor:text}
+dialog.admin{margin:auto;width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);padding:18px;background:var(--bg);color:var(--fg);border:2px solid var(--line);border-radius:18px}
+dialog.admin::backdrop{background:rgba(0,0,0,.5)}
+dialog.admin h3{margin-bottom:12px}
+dialog.admin textarea,dialog.admin input{margin-top:4px;margin-bottom:0}
+dialog.admin label{margin-bottom:10px}
+@media(max-width:760px){.adminbar{bottom:78px;left:10px;right:10px;justify-content:center}.adminbar button,.adminbar a{font-size:12px;padding:4px 8px}
+body:has(.adminbar) .page{padding-bottom:180px}}

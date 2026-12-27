@@ -3,12 +3,13 @@
   const w = document.getElementById('welcome'), q = x => w.querySelector(x);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const shots = document.querySelectorAll('.shots img'); q('#wa1').src = shots[0].src; q('#wa2').src = shots[1].src;
-  q('#wsteps').innerHTML = steps.map((t, i) => `<li><i>${i + 1}</i><h3>${t[0]}</h3><p>${t[1]}</p></li>`).join('');
-  const view = (n, h, rows, go) => `<b>${n}</b><div class="whead">${h}</div>` + rows.map(r => `<div class="wrow"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('') + `<div class="wgo">${go}</div>`;
+  const list = () => q('#wsteps').innerHTML = STEPS.map((n, i) => `<li><i>${n}</i>${tx('st' + n + '.t', 'h3')}${tx('st' + n + '.d', 'p')}</li>`).join('');
+  list();
+  const view = (n, h, rows, go) => tx(n, 'b') + tx(h, 'div', 'whead') + rows.map(r => `<div class="wrow">${tx(r[0])}<span>${r[1]}</span></div>`).join('') + tx(go, 'div', 'wgo');
   const kinds = [
-    ['محل: البضاعة والطلب', view('محلك', 'وصل جديد', [['قميص','12$'],['حذاء','30$'],['شنطة','18$']], 'اطلب على واتساب')],
-    ['مطعم: المنيو والطلبات', view('مطعمك', 'اطلب من الطاولة', [['برجر','5$'],['بيتزا','8$'],['عصير','2$']], 'ابعت الطلب')],
-    ['نادي: الاشتراكات والمواعيد', view('ناديك', 'اشتراكك فعّال', [['حديد','6:00'],['لياقة','7:30'],['سباحة','9:00']], 'ثبّت الحجز')]];
+    ['c.shop', () => view('s.shop', 's.new', [['s.shirt','12$'],['s.shoe','30$'],['s.bag','18$']], 's.wa')],
+    ['c.food', () => view('s.food', 'c.table', [['c.burger','5$'],['c.pizza','8$'],['c.juice','2$']], 's.send')],
+    ['c.gym', () => view('c.yourgym', 'c.active', [['c.weights','6:00'],['c.fitness','7:30'],['c.swim','9:00']], 's.confirm')]];
   let k = -1;
   const clamp = v => Math.max(0, Math.min(1, v));
   function frame() {
@@ -17,7 +18,7 @@
     if (!calm) q('.wstage').style.setProperty('--h', clamp(w.scrollTop / H).toFixed(3));
     const sw = q('.wsw').getBoundingClientRect();
     const t = Math.min(.999, clamp((top - sw.top) / (sw.height - H))) * 3, n = Math.floor(t), ph = q('#wph2');
-    if (n !== k) { k = n; ph.classList.remove('swap'); ph.innerHTML = kinds[n][1]; void ph.offsetWidth; if (n) ph.classList.add('swap'); q('#wcap').textContent = kinds[n][0]; }
+    if (n !== k) { k = n; ph.classList.remove('swap'); ph.innerHTML = kinds[n][1](); void ph.offsetWidth; if (n) ph.classList.add('swap'); const cap = q('#wcap'); cap.dataset.t = kinds[n][0]; cap.textContent = T(kinds[n][0]); }
     // أول موبايل بيتركّب قطعة قطعة مع السكرول، والباقي بيتبدّلوا جاهزين
     const count = calm || n ? Infinity : 1 + Math.floor(t * 1.35 * ph.children.length);
     [...ph.children].forEach((part, i) => part.classList.toggle('off', i >= count));
@@ -28,5 +29,6 @@
   let queued = false;
   w.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; frame(); }); } }, { passive: true });
   addEventListener('resize', frame);
+  addEventListener('langchange', () => { list(); k = -1; frame(); });
   frame();
 })();

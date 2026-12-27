@@ -20,3 +20,4 @@ button.main,button[aria-pressed=true],.act{background:var(--ac);border-color:var
 #list .text{white-space:pre-wrap}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .row .del{margin-inline-start:auto}
+.back{color:inherit;margin-inline-start:auto}

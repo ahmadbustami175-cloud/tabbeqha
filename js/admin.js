@@ -1,4 +1,4 @@
-// لوحة التحكم. الحماية الحقيقية بقواعد Firestore (firestore.rules)، مش بهالملف.
+// لوحة التحكم. الحماية الحقيقية بالسيرفر (server/worker.js)، مش بهالملف.
 const SDK = 'https://www.gstatic.com/firebasejs/13.5.1/';
 const $ = id => document.getElementById(id);
 const STATUS = { new: 'جديد', contacted: 'تواصلنا', done: 'خلص' };
@@ -25,10 +25,10 @@ const contactLink = value => {
 };
 
 try {
-  const [app, a, db] = await Promise.all(['app', 'auth', 'firestore-lite'].map(n => import(SDK + 'firebase-' + n + '.js')));
-  const fire = app.initializeApp(window.FIREBASE_CONFIG);
-  const auth = a.getAuth(fire), store = db.getFirestore(fire);
+  const [app, a] = await Promise.all(['app', 'auth'].map(n => import(SDK + 'firebase-' + n + '.js')));
+  const auth = a.getAuth(app.initializeApp(window.FIREBASE_CONFIG));
   auth.languageCode = 'ar';
+  window.getToken = async () => auth.currentUser ? auth.currentUser.getIdToken() : null;
 
   const fail = () => { $('msg').textContent = 'ما زبطت العملية. تأكد من الإنترنت وجرّب كمان.'; };
 
@@ -53,16 +53,16 @@ try {
       const pick = el('select');
       pick.setAttribute('aria-label', 'حالة الطلب');
       pick.append(...Object.entries(STATUS).map(([v, t]) => new Option(t, v, false, v === r.status)));
-      pick.onchange = () => db.updateDoc(db.doc(store, 'requests', r.id), { status: pick.value })
+      pick.onchange = () => api('PATCH', 'requests/' + r.id, { status: pick.value })
         .then(() => { r.status = pick.value; draw(); }, () => { pick.value = r.status; fail(); });
       const del = el('button', 'حذف', 'del');
       del.type = 'button';
       del.onclick = () => {
         if (!confirm('تحذف طلب ' + r.name + '؟ ما بيرجع بعد الحذف.')) return;
-        db.deleteDoc(db.doc(store, 'requests', r.id)).then(() => { all = all.filter(x => x !== r); draw(); }, fail);
+        api('DELETE', 'requests/' + r.id).then(() => { all = all.filter(x => x !== r); draw(); }, fail);
       };
       actions.append(pick, del);
-      const when = r.createdAt ? r.createdAt.toDate().toLocaleString('ar', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+      const when = r.created_at ? new Date(r.created_at).toLocaleString('ar', { dateStyle: 'medium', timeStyle: 'short' }) : '';
       li.append(el('h2', r.name), el('time', when), Object.assign(el('div', r.contact, 'contact'), { dir: 'ltr' }), el('p', r.message, 'text'), actions);
       return li;
     }));
@@ -74,13 +74,13 @@ try {
     if (!user) return gate('هاي الصفحة لصاحب الموقع.', true);
     gate('عم نجيب الطلبات...');
     try {
-      const snap = await db.getDocs(db.query(db.collection(store, 'requests'), db.orderBy('createdAt', 'desc'), db.limit(500)));
+      const rows = await api('GET', 'requests');
       if (auth.currentUser !== user) return;
-      all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      all = rows;
       $('gate').hidden = true; $('board').hidden = false;
       draw();
     } catch (err) {
-      gate(err.code === 'permission-denied' ? 'هاد الحساب ما إله صلاحية. اخرج وادخل بحسابك.' : 'ما قدرنا نجيب الطلبات. حدّث الصفحة وجرّب كمان.');
+      gate(err.status === 403 ? 'هاد الحساب ما إله صلاحية. اخرج وادخل بحسابك.' : 'ما قدرنا نجيب الطلبات. حدّث الصفحة وجرّب كمان.');
     }
   });
   $('in').onclick = () => a.signInWithPopup(auth, new a.GoogleAuthProvider()).catch(err => {

@@ -7,60 +7,70 @@ function paint() {
   const m = saved || (media.matches ? 'dark' : 'light'), r = document.documentElement.style;
   ['--bg','--fg','--soft','--line','--ac','--on'].forEach((k, j) => r.setProperty(k, THEMES[m][j]));
   r.colorScheme = m;
-  $('#mode').textContent = m === 'dark' ? 'وضع فاتح' : 'وضع داكن';
+  const label = m === 'dark' ? 'mode.light' : 'mode.dark';
+  $('#mode').dataset.t = label; $('#mode').textContent = T(label);
   return m;
 }
 $('#mode').onclick = () => { saved = paint() === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('mode', saved); } catch (e) {} paint(); };
 media.addEventListener('change', paint);
 const cur = { p: 0, s: 0, k: 'shop' };
+const hl = (a, b) => '<div class="hl">' + tx(a, 'b') + tx(b) + '</div>';
+const row = (a, v) => '<div class="row">' + tx(a) + '<i' + (STRINGS[v] ? ' data-t="' + v + '">' + esc(T(v)) : '>' + v) + '</i></div>';
+const cta = k => tx(k, 'div', 'cta');
 const screens = {
- shop: ['<b>محلك</b>','<div class="hl"><b>وصل جديد</b>شوف البضاعة واطلب</div>','<div class="row">قميص<i>12$</i></div>','<div class="row">حذاء<i>30$</i></div>','<div class="row">شنطة<i>18$</i></div>','<div class="cta">اطلب على واتساب</div>'],
- salon: ['<b>صالونك</b>','<div class="hl"><b>احجز موعدك</b>اختار الوقت المناسب</div>','<div class="row">قص شعر<i>10:00</i></div>','<div class="row">صبغة<i>12:30</i></div>','<div class="row">تسريحة<i>4:00</i></div>','<div class="cta">ثبّت الحجز</div>'],
- other: ['<b id="oname">فكرتك</b>','<div class="hl"><b>على مقاس شغلك</b>الشاشات حسب اللي بتحتاجه</div>','<div class="row">خدماتك<i>مرتّبة</i></div>','<div class="row">طلبات الزباين<i>بمكان واحد</i></div>','<div class="cta">تواصل معنا</div>'],
- food: ['<b>مطعمك</b>','<div class="hl"><b>منيو اليوم</b>أسعار محدّثة</div>','<div class="row">طبق اليوم<i>متوفر</i></div>','<div class="row">مشاوي<i>متوفر</i></div>','<div class="row">حلو البيت<i>خلص</i></div>','<div class="cta">ابعت الطلب</div>']
+ shop: () => [tx('s.shop', 'b'), hl('s.new', 's.browse'), row('s.shirt', '12$'), row('s.shoe', '30$'), row('s.bag', '18$'), cta('s.wa')],
+ salon: () => [tx('w.salon', 'b'), hl('w.book', 's.pick'), row('w.cut', '10:00'), row('w.dye', '12:30'), row('w.style', '4:00'), cta('s.confirm')],
+ other: () => ['<b id="oname" data-t="s.other">' + esc(T('s.other')) + '</b>', hl('s.fit', 's.screens'), row('s.services', 's.sorted'), row('s.orders', 's.onep'), cta('s.contact')],
+ food: () => [tx('s.food', 'b'), hl('s.menu', 's.prices'), row('s.dish', 's.avail'), row('s.grill', 's.avail'), row('s.sweet', 's.out'), cta('s.send')]
 };
 function pick(k) {
   cur.k = k;
-  $('#scr').innerHTML = screens[k].map((h, i) => '<div style="--i:' + i + '">' + h + '</div>').join('');
+  $('#scr').innerHTML = screens[k]().map((h, i) => '<div style="--i:' + i + '">' + h + '</div>').join('');
   $$('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
   $('#otherBox').hidden = k !== 'other';
   if (k === 'other') name();
 }
-function name() { const v = $('#o').value.trim(), t = $('#oname'); if (t) t.textContent = v || 'فكرتك'; }
-$('#o').oninput = () => { name(); const v = $('#o').value.trim(), m = $('#m'); if (!m.value || m.dataset.auto) { m.value = v ? 'بدي موقع أو تطبيق لـ ' + v : ''; m.dataset.auto = 1; } };
+function name() {
+  const v = $('#o').value.trim(), t = $('#oname');
+  if (!t) return;
+  if (v) delete t.dataset.t; else t.dataset.t = 's.other'; // اسم كتبه الزائر ما بينترجم
+  t.textContent = v || T('s.other');
+}
+$('#o').oninput = () => { name(); const v = $('#o').value.trim(), m = $('#m'); if (!m.value || m.dataset.auto) { m.value = v ? T('other.msg') + v : ''; m.dataset.auto = 1; } };
 $('#m').oninput = () => delete $('#m').dataset.auto;
 const pages = $$('.page'), tabs = $$('.tabs [data-p]');
 function go(p) {
-  // الصفحة RTL: القسم اللي بعده بيجي من الشمال، واللي قبله من اليمين
-  const from = p >= cur.p ? '-36px' : '36px';
+  // القسم اللي بعده بيجي من جهة نهاية السطر (الشمال بالعربي، اليمين بالإنجليزي)
+  const from = (p >= cur.p) === (I18N.lang === 'ar') ? '-36px' : '36px';
   cur.p = p;
   pages.forEach((x, i) => { x.hidden = i !== p; x.classList.remove('enter'); });
   pages[p].style.setProperty('--from', from); void pages[p].offsetWidth; pages[p].classList.add('enter');
   tabs.forEach((b, i) => i === p ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
 }
-const steps = [['بتبعت فكرتك','من الفورم، ولو بسطرين.'],['منتفق','على السعر والمدة قبل أي شغل.'],['بتشوف نموذج','شاشة واحدة من مشروعك، قبل ما تدفع.'],['منبدأ','بتدفع 50%، والباقي عند التسليم.'],['منعدّل ومنسلّم','جولتين تعديل ضمن السعر.']];
+const STEPS = [1, 2, 3, 4, 5];
 function step(n) {
   cur.s = n = Math.max(0, Math.min(4, n));
-  const el = $('#step'); el.innerHTML = '<span>' + (n + 1) + '</span><h3>' + steps[n][0] + '</h3><p>' + steps[n][1] + '</p>';
+  const el = $('#step'); el.innerHTML = '<span>' + (n + 1) + '</span>' + tx('st' + (n + 1) + '.t', 'h3') + tx('st' + (n + 1) + '.d', 'p');
   el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter');
   $('#fill').style.transform = 'scaleX(' + (n + 1) / 5 + ')';
-  $('#prev').disabled = n === 0; $('#next').textContent = n === 4 ? 'ابعت فكرتك' : 'التالي';
+  const next = n === 4 ? 'tab.send' : 'next';
+  $('#prev').disabled = n === 0; $('#next').dataset.t = next; $('#next').textContent = T(next);
 }
-$$('[data-p]').forEach(b => b.onclick = () => go(+b.dataset.p));
+$$('button[data-p]').forEach(b => b.onclick = () => go(+b.dataset.p));
 $$('[data-k]').forEach(b => b.onclick = () => pick(b.dataset.k));
 $('#prev').onclick = () => step(cur.s - 1);
 $('#next').onclick = () => cur.s === 4 ? go(3) : step(cur.s + 1);
 $('#f').onsubmit = async e => {
   e.preventDefault(); const msg = $('#msg'), f = e.target;
-  if (!WEB3FORMS_KEY) { msg.textContent = 'الإرسال لسا مش مربوط، فالفكرة ما انبعتت.'; return; }
-  $('#go').disabled = true; msg.textContent = 'عم نبعت...';
+  if (!WEB3FORMS_KEY) { msg.textContent = T('f.off'); return; }
+  $('#go').disabled = true; msg.textContent = T('f.sending');
   try {
     const data = new FormData(f), idea = Object.fromEntries(data); data.append('access_key', WEB3FORMS_KEY);
-    // الإيميل (Web3Forms) ولوحة التحكم (Firestore): بيكفي واحد منهم يزبط
+    // الإيميل (Web3Forms) ولوحة التحكم (قاعدة البيانات): بيكفي واحد منهم يزبط
     const mail = fetch('https://api.web3forms.com/submit', { method: 'POST', body: data }).then(r => r.json()).then(j => j.success === true).catch(() => false);
-    if (!(await Promise.all([mail, window.saveRequest(idea)])).includes(true)) throw 0;
-    f.reset(); msg.textContent = 'وصلتنا فكرتك، منرجعلك قريب.';
-  } catch (err) { msg.textContent = 'ما انبعتت. جرّب كمان مرة.'; }
+    if (!(await Promise.all([mail, api('POST', 'requests', idea).then(() => true, () => false)])).includes(true)) throw 0;
+    f.reset(); msg.textContent = T('f.ok');
+  } catch (err) { msg.textContent = T('f.fail'); }
   $('#go').disabled = false;
 };
 function start(d) {
@@ -68,5 +78,6 @@ function start(d) {
   paint(); pick(cur.k); step(cur.s); go(cur.p);
   if (d && d.form) ['n','c','m'].forEach((id, i) => $('#' + id).value = d.form[i]);
 }
+addEventListener('langchange', () => { paint(); pick(cur.k); step(cur.s); $('#msg').textContent = ''; });
 window.claude?.hot?.snapshot(() => ({ ...cur, form: ['n','c','m'].map(id => $('#' + id).value) }));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
