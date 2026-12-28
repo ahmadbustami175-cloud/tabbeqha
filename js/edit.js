@@ -25,7 +25,7 @@
   };
 
   function editText(el) {
-    const key = el.dataset.t || el.dataset.tp;
+    const key = el.dataset.t || el.dataset.tp || el.dataset.tk;
     const [box, input] = field(I18N.lang === 'ar' ? 'النص بالعربي' : 'النص بالإنجليزي (بدّل اللغة لتعدّل العربي)', T(key), 3, { maxLength: 600, dir: 'auto' });
     const extra = [['رجّع الأصلي', () => api('PUT', 'content', { key, lang: I18N.lang, value: '' }).then(loadContent, () => alert('ما زبطت العملية.'))]];
     if (el.closest('button, a')) extra.push(['كمّل الكبسة', () => { editing = false; el.closest('button, a').click(); editing = true; }]);
@@ -67,7 +67,7 @@
 
   document.addEventListener('click', e => {
     if (!editing || e.target.closest('.adminbar, dialog, .lang')) return;
-    const el = e.target.closest('[data-t], [data-tp]');
+    const el = e.target.closest('[data-t], [data-tp], [data-tk]');
     if (!el) return;
     e.preventDefault(); e.stopPropagation(); editText(el);
   }, true);

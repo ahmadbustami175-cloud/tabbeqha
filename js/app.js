@@ -33,6 +33,7 @@ function pick(k) {
   $$('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
   $('#otherBox').hidden = k !== 'other';
   if (k === 'other') name();
+  dispatchEvent(new Event('pick'));
 }
 function name() {
   const v = $('#o').value.trim(), t = $('#oname');
