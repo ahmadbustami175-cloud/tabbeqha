@@ -19,7 +19,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .tabs{display:flex;gap:4px;background:var(--soft);padding:5px;border-radius:16px}
 .tabs button{min-height:42px;padding:0 18px;border:0;border-radius:12px;background:none;font-size:14px;font-weight:500}
 .tabs button[aria-current=page]{background:var(--ac);color:var(--on);font-weight:800}
-main{flex:1;min-height:0;position:relative}
+/* clip: حركة دخول القسم ما بتوسّع الصفحة على الموبايل (كانت تخفي شريط الأقسام) */
+main{flex:1;min-height:0;position:relative;overflow-x:clip}
 .page{position:absolute;inset:0;overflow:auto;padding:20px 22px;display:grid}
 .in{max-width:1040px;width:100%;margin:auto}
 .page.enter{animation:slide .32s var(--out) both}
@@ -33,10 +34,16 @@ main{flex:1;min-height:0;position:relative}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .pick button{min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:12px;background:none}
 .pick button[aria-pressed=true]{border-color:var(--ac);background:var(--ac);color:var(--on);font-weight:800}
-.shots{display:flex;gap:16px;justify-content:center}
-.shots img{width:46%;height:auto;align-self:center;max-width:230px;max-height:64vh;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.22));transition:transform .5s var(--out)}
-.shots img:first-child{transform:rotate(5deg)} .shots img:last-child{transform:rotate(-5deg) translateY(18px)}
-@media(hover:hover){.shots:hover img{transform:none}}
+/* "شغلنا": النص جنب صورة الكمبيوتر، والتلفون فوق طرفها */
+.works{display:grid;grid-template-columns:1fr 1fr;gap:64px 40px}
+.work{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:40px;align-items:center}
+.work p{margin:10px 0 22px;max-width:36ch}
+.stage{position:relative;container-type:inline-size;padding:0 0 7% 7%}
+.stage-desk{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1.5px var(--line),0 14px 30px rgba(0,0,0,.2)}
+.stage .ios{position:absolute;left:0;bottom:0;--w:22cqw}
+/* لما يصيروا ثلاثة: الأول عريض، والثاني والثالث جنب بعض */
+@media(min-width:761px){.works:has(.work:nth-child(3)) .work~.work{grid-column:auto;grid-template-columns:minmax(0,1fr);gap:20px;align-content:start}
+.works:has(.work:nth-child(3)) .work~.work .stage{order:-1}}
 .how{max-width:1040px}
 #steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0}
 #steps li{background:var(--soft);border-radius:12px 36px 12px 12px;padding:22px 16px}
@@ -61,7 +68,7 @@ header{padding:10px 16px}
 .tabs button{padding:0 8px;font-size:12px;flex:1}
 .page{padding:12px 16px 90px}
 .two p{margin:4px 0 12px}.pick{margin-bottom:12px}.two{gap:12px}
-.shots img{max-height:42vh;width:44%}
+.works{gap:48px}.work{grid-template-columns:minmax(0,1fr);gap:16px}.work p{margin:4px 0 14px}.stage{padding-bottom:10%}.stage .ios{--w:27cqw}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -91,10 +98,11 @@ header{padding:10px 16px}
 .wsw{height:420vh;padding-block:0}
 .wstick{position:sticky;top:0;height:calc(100vh - 118px);height:calc(100dvh - 118px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 .wcap{margin:0;font-weight:700;min-height:1.6em}
-.wpair{display:flex;justify-content:center;align-items:flex-start;margin-top:28px}
-.wpair img{width:48%;max-width:240px;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.25));transform:rotate(var(--r))}
-#wa1{--r:4deg}
-#wa2{--r:-4deg;margin-top:36px}
+.ws>.wname{font-size:20px;font-weight:800}
+.wpair{container-type:inline-size;display:flex;justify-content:center;align-items:flex-start;gap:3%;margin-top:32px}
+.wpair .ios{--w:min(216px,46cqw);transform:rotate(var(--r))}
+#wo1{--r:4deg}
+#wo2{--r:-4deg;margin-top:36px}
 #wsteps{list-style:none;margin:28px auto 0;padding:0;max-width:360px;text-align:start;position:relative}
 #wsteps::before,#wsteps::after{content:"";position:absolute;inset-block:8px;inset-inline-start:19px;width:3px;background:var(--line);border-radius:3px}
 #wsteps::after{background:var(--ac);transform-origin:top;transform:scaleY(var(--k,1))}
@@ -120,7 +128,7 @@ header #mode{margin-inline-start:0}
 .wlogo .lang{margin-inline-start:auto;margin-block:-9px;background:none;color:var(--fg);border:2px solid var(--line);border-radius:12px;cursor:pointer}
 @media(max-width:420px){header{gap:8px}header:has(#signout:not([hidden])) .logo span{display:none}}
 /* إنجليزي (من اليسار لليمين) */
-[dir=ltr] .wpair,[dir=ltr] .shots{direction:rtl}
+[dir=ltr] .wpair{direction:rtl}
 /* المشاريع المضافة */
 .page.many{align-content:start;gap:56px}
 .proj .btn{margin-top:0}
@@ -159,6 +167,12 @@ body:has(#welcome:not([hidden])) .adminbar{bottom:128px}
 .ios-body b{display:block;font-weight:600;line-height:1.5}
 .ios-body i{font-style:normal}
 .ios-body>:last-child{margin-top:auto}
+/* تلفون جواته صورة موقع (780x1688): أطول شوي عشان تبين الصورة كلها، والإطار بيصغر مع التلفون */
+.ios.shot{--e:calc(var(--w)*.035);aspect-ratio:530/1173;border-width:var(--e);border-radius:16.5% / 7.46%}
+.ios.shot::before{left:calc(-4.5px - var(--e))}.ios.shot::after{right:calc(-4.5px - var(--e))}
+.ios.shot .ios-screen{background:#14231D;color:#fff;border-radius:13% / 5.64%}
+.ios.shot .ios-status{height:14cqw;font-size:5.6cqw}
+.ios.shot img{display:block;width:100%;height:auto;flex:none}
 /* المقاسات حسب المكان */
 .ios.wph{--w:min(290px,86cqw,calc((100cqh - 16px) * .483));pointer-events:auto;will-change:transform}
 .ios.wph2{--w:min(240px,calc((100vh - 290px) * .483));--w:min(240px,calc((100dvh - 290px) * .483))}

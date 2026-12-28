@@ -2,7 +2,6 @@
 (() => {
   const w = document.getElementById('welcome'), q = x => w.querySelector(x);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const shots = document.querySelectorAll('.shots img'); q('#wa1').src = shots[0].src; q('#wa2').src = shots[1].src;
   const list = () => q('#wsteps').innerHTML = STEPS.map((n, i) => `<li><i>${n}</i>${tx('st' + n + '.t', 'h3')}${tx('st' + n + '.d', 'p')}</li>`).join('');
   list();
   const clamp = v => Math.max(0, Math.min(1, v));
@@ -103,11 +102,11 @@
     const box = q('.story-phone').getBoundingClientRect(), stick = q('.wstick').getBoundingClientRect();
     const mid = box.top - top + box.height / 2, done = Math.max(H / 2, box.top - stick.top + box.height / 2);
     pose(q('.ios.wph2'), clamp((H - mid) / Math.max(1, H - done)), [q('.wstick h2')]);
-    // عقارب: التلفونين ورا بعض، وبيستقروا على ميلانهم
-    const pair = q('.wpair'), y = pair.getBoundingClientRect().top - top, heads = [...w.querySelectorAll('.waq > h2, .waq > p')];
-    [['#wa1', 0, 'rotate(4deg)'], ['#wa2', .08, 'rotate(-4deg)']].forEach(([id, late, end], i) => {
-      const img = q(id), c = y + img.offsetTop - pair.offsetTop + img.offsetHeight / 2;
-      pose(img, clamp((H * (1 - late) - c) / (H * .42)), i ? null : heads, end);
+    // "من تصميمنا": التلفونين ورا بعض، وبيستقروا على ميلانهم
+    const pair = q('.wpair'), y = pair.getBoundingClientRect().top - top, heads = [...w.querySelectorAll('.wours > h2, .wours > p')];
+    [['#wo1', 0, 'rotate(4deg)'], ['#wo2', .08, 'rotate(-4deg)']].forEach(([id, late, end], i) => {
+      const phone = q(id), c = y + phone.offsetTop - pair.offsetTop + phone.offsetHeight / 2;
+      pose(phone, clamp((H * (1 - late) - c) / (H * .42)), i ? null : heads, end);
     });
   }
   const relayout = () => { layout(); frame(); };
@@ -117,5 +116,4 @@
   document.fonts.ready.then(relayout); document.fonts.addEventListener('loadingdone', relayout);
   addEventListener('langchange', () => { list(); k = -1; show(false); relayout(); });
   show(false); relayout();
-  w.querySelectorAll('.wpair img').forEach(i => i.addEventListener('load', frame));
 })();
