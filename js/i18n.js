@@ -17,7 +17,6 @@ const STRINGS = {
   'install.s1': ['اكبس زر المشاركة بالمتصفح.', 'Tap the Share button in your browser.'], 'install.s2': ['اختار "إضافة إلى الشاشة الرئيسية".', 'Choose "Add to Home Screen".'],
   'install.s3': ['اكبس "إضافة".', 'Tap "Add".'], 'install.ok': ['تمام', 'Got it'],
   'ft.title': ['جاهز تبدأ؟', 'Ready to begin?'], 'ft.made': ['معمول بحب ❤', 'Made with love ❤'], 'ft.up': ['ارجع لفوق', 'Back to top'],
-  'ft.m1': ['مواقع ويب', 'Websites'], 'ft.m2': ['تطبيقات ويب', 'Web apps'], 'ft.m3': ['شاشة نموذج ببلاش', 'Free sample screen'], 'ft.m4': ['جولتين تعديل', 'Two rounds of changes'], 'ft.m5': ['الأسعار من 50$', 'From $50'],
   'how.title': ['كيف منشتغل', 'How we work'], 'how.price': ['الأسعار بتبدأ من 50$ حسب المشروع.', 'Prices start at $50, depending on the project.'],
   'st1.t': ['بتبعت فكرتك', 'Send your idea'], 'st1.d': ['من الفورم، ولو بسطرين.', 'Use the form, even two lines.'],
   'st2.t': ['منتفق', 'We agree'], 'st2.d': ['على السعر والمدة قبل أي شغل.', 'On price and timing before any work.'],

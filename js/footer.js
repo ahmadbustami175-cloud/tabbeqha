@@ -1,4 +1,4 @@
-// آخر صفحة الترحيب: فوتر سينمائي (ستارة، شريط متحرك، أزرار مغناطيسية)
+// آخر صفحة الترحيب: فوتر سينمائي (ستارة، أزرار مغناطيسية)
 (() => {
   const w = document.getElementById('welcome'), foot = w.querySelector('.wfoot');
   if (!foot) return;
