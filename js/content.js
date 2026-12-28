@@ -1,6 +1,6 @@
 // المحتوى المحفوظ: تعديلات النصوص والمشاريع المضافة
 (() => {
-  const page = document.querySelectorAll('.page')[1];
+  const page = document.querySelectorAll('.page')[2];
   window.siteData = { projects: [] };
   let last = '';
   const pick = (p, f) => (I18N.lang === 'en' && p[f + '_en']) || p[f + '_ar'];

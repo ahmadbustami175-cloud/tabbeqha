@@ -5,33 +5,49 @@
   const shots = document.querySelectorAll('.shots img'); q('#wa1').src = shots[0].src; q('#wa2').src = shots[1].src;
   const list = () => q('#wsteps').innerHTML = STEPS.map((n, i) => `<li><i>${n}</i>${tx('st' + n + '.t', 'h3')}${tx('st' + n + '.d', 'p')}</li>`).join('');
   list();
-  // شاشات البداية الصغيرة
-  const spans = (list, on) => list.map((v, i) => `<span${i === on ? ' class="on"' : ''}>${v}</span>`).join('');
-  const item = (name, price) => `<div class="m-item"><s></s>${tx(name)}<i>${price}</i></div>`;
-  const dish = (name, price) => `<div class="m-dish"><s></s><div>${tx(name)}<small dir="ltr">${price}</small></div><i>− 1 +</i></div>`;
-  const row = (name, v) => `<div class="ios-row">${tx(name)}<i>${v}</i></div>`;
-  const mock = {
-    shop: () => tx('s.shop', 'b', 'ios-title') + '<div class="ios-card">' + tx('s.new', 'b') + '</div><div class="m-grid">' + item('s.shirt', '12$') + item('s.shoe', '30$') + item('s.bag', '18$') + item('col.cap', '8$') + '</div>' + tx('s.wa', 'div', 'ios-cta'),
-    salon: () => tx('w.salon', 'b', 'ios-title') + '<div class="ios-card">' + tx('w.book', 'b') + tx('s.pick') + '</div><div class="m-days">' + spans([12, 13, 14, 15, 16], 2) + '</div><div class="m-times">' + spans(['10:00', '11:00', '12:30', '2:00', '3:00', '4:00'], 2) + '</div>' + row('w.cut', '10:00') + row('w.dye', '12:30') + row('w.style', '4:00') + tx('s.confirm', 'div', 'ios-cta'),
-    food: () => tx('s.food', 'b', 'ios-title') + dish('c.burger', '5$') + dish('c.pizza', '8$') + dish('c.juice', '2$') + dish('s.sweet', '4$') + '<div class="m-total">' + tx('col.total') + '<i>19$</i></div>' + tx('s.send', 'div', 'ios-cta')
-  };
   const clamp = v => Math.max(0, Math.min(1, v));
 
+  // التلفونات بتاخذ محتواها من phones.js، وبتتصغّر كلها سوا حسب مقاسها
+  const h1 = q('#wt'), ph = q('.ios.wph'), screen = q('#wph'), sp = q('#wph2');
+  const fit = new ResizeObserver(list => list.forEach(({ target }) => { if (target.clientWidth) target.style.setProperty('--z', (target.clientWidth / 276).toFixed(4)); }));
+  fit.observe(screen.parentElement); fit.observe(sp.parentElement);
+  const paint = (body, state, swap) => {
+    body.classList.remove('swap');
+    body.innerHTML = Phones.html(state) + '<div class="note"></div>';
+    body.parentElement.classList.toggle('ow', state.step === 3);
+    if (swap) { void body.offsetWidth; body.classList.add('swap'); }
+  };
+  const screenState = (kind, step) => ({ kind, step, item: 0, error: -1, arrived: false, accepted: false,
+    // صفحة المنتج بتبين وفيها أول خيار متاح مختار
+    chosen: Phones.questions({ kind, item: 0 }).map(g => g[1].findIndex(o => o !== g[2])) });
+
   // قسم "ومش بس صالونات"
-  const view = (n, h, rows, go) => tx(n, 'b', 'ios-title') + '<div class="ios-card">' + tx(h, 'b') + '</div>' + rows.map(r => `<div class="ios-row">${tx(r[0])}<i>${r[1]}</i></div>`).join('') + tx(go, 'div', 'ios-cta');
-  const kinds = [
-    ['c.shop', () => view('s.shop', 's.new', [['s.shirt','12$'],['s.shoe','30$'],['s.bag','18$']], 's.wa')],
-    ['c.food', () => view('s.food', 'c.table', [['c.burger','5$'],['c.pizza','8$'],['c.juice','2$']], 's.send')],
-    ['c.gym', () => view('c.yourgym', 'c.active', [['c.weights','6:00'],['c.fitness','7:30'],['c.swim','9:00']], 's.confirm')]];
+  const kinds = [['c.shop', 'shop'], ['c.food', 'food'], ['c.more', 'other']];
   let k = -1;
-  // البداية: عنوان كبير، وبينه شاشة صغيرة بتكبر مع النزول
-  const h1 = q('#wt'), ph = q('.ios.wph'), screen = q('#wph'), order = ['salon', 'shop', 'food'];
-  let shown = 0, from = { x: 0, y: 0, s: 1 };
-  const show = swap => { screen.classList.remove('swap'); screen.innerHTML = mock[order[shown]](); if (swap) { void screen.offsetWidth; screen.classList.add('swap'); } };
+
+  // التلفون الأول بيمشي لحاله: قائمة، صفحة، شاشة صاحب الشغل
+  const order = ['salon', 'shop', 'food'];
+  let shown = 0, step = 1, seen = false, timers = [];
+  function show(swap) {
+    timers.forEach(clearTimeout); timers = [];
+    const state = screenState(order[shown], step);
+    paint(screen, state, swap);
+    ph.setAttribute('aria-label', T('w.phone').replace('{x}', T('k.' + state.kind)));
+    if (step !== 3) return;
+    const note = screen.querySelector('.note');
+    timers.push(setTimeout(() => { note.innerHTML = Phones.note(state); note.classList.add('on'); }, 350));
+    timers.push(setTimeout(() => screen.querySelector('.ls').insertAdjacentHTML('afterbegin', Phones.order(state, true)), 800));
+  }
+  new IntersectionObserver(([e]) => seen = e.isIntersecting, { threshold: .15 }).observe(ph);
   if (!calm) setInterval(() => {
-    if (w.hidden || document.hidden || document.body.classList.contains('editing')) return;
-    shown = (shown + 1) % order.length; show(true);
-  }, 2000);
+    if (!seen || w.hidden || document.hidden || document.body.classList.contains('editing')) return;
+    step = step % 3 + 1; if (step === 1) shown = (shown + 1) % order.length;
+    show(true);
+  }, 2500);
+  // كبسة عالتلفون: قسم "جرّب" بنفس النوع
+  const enter = () => { const kind = order[shown]; document.getElementById('skip').click(); go(0); pick(kind); };
+  ph.addEventListener('click', enter);
+  ph.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enter(); } });
   function title() {
     const words = T('w.title').trim().split(/\s+/), last = words.pop();
     // بالطول: كل كلمة بسطر (والكلمة القصيرة مع اللي قبلها). بالعرض: سطرين
@@ -68,8 +84,8 @@
     q('.wl').style.setProperty('--h', p.toFixed(3));
     ph.style.transform = `translate(${from.x * (1 - e)}px, ${from.y * (1 - e)}px) scale(${from.s + (1 - from.s) * e})`;
     const sw = q('.wsw').getBoundingClientRect();
-    const t = Math.min(.999, clamp((top - sw.top) / (sw.height - H))) * 3, n = Math.floor(t), sp = q('#wph2');
-    if (n !== k) { k = n; sp.classList.remove('swap'); sp.innerHTML = kinds[n][1](); void sp.offsetWidth; if (n) sp.classList.add('swap'); const cap = q('#wcap'); cap.dataset.t = kinds[n][0]; cap.textContent = T(kinds[n][0]); }
+    const t = Math.min(.999, clamp((top - sw.top) / (sw.height - H))) * 3, n = Math.floor(t);
+    if (n !== k) { k = n; paint(sp, screenState(kinds[n][1], 1), n > 0); const cap = q('#wcap'); cap.dataset.t = kinds[n][0]; cap.textContent = T(kinds[n][0]); }
     stand(H, top);
     w.querySelectorAll('[data-p]').forEach(sec => sec.style.setProperty('--k', clamp((H * .95 - (sec.getBoundingClientRect().top - top)) / (H * .75)).toFixed(3)));
     w.querySelectorAll('#wsteps li').forEach(li => li.classList.toggle('on', li.getBoundingClientRect().top - top < H * .68));
