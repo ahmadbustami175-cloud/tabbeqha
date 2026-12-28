@@ -71,7 +71,8 @@ $('#f').onsubmit = async e => {
   $('#go').disabled = true; send('sending', 'f.go'); msg.textContent = T('f.sending');
   const folded = new Promise(r => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700));
   try {
-    const data = new FormData(f), idea = Object.fromEntries(data); data.append('access_key', WEB3FORMS_KEY);
+    const data = new FormData(f), extra = window.calcExtra?.(data) || '', idea = Object.fromEntries(data); data.append('access_key', WEB3FORMS_KEY);
+    idea.message = (idea.message.slice(0, 3000 - extra.length) + extra).trim();
     // الإيميل (Web3Forms) ولوحة التحكم (قاعدة البيانات): بيكفي واحد منهم يزبط
     const mail = fetch('https://api.web3forms.com/submit', { method: 'POST', body: data }).then(r => r.json()).then(j => j.success === true).catch(() => false);
     if (!(await Promise.all([mail, api('POST', 'requests', idea).then(() => true, () => false)])).includes(true)) throw 0;

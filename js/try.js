@@ -129,7 +129,7 @@
     const m = document.getElementById('m');
     const v = input.value.trim(), text = cur.k !== 'other' ? T('tr.msg.' + cur.k) : v ? T('other.msg') + v : '';
     if (text && (!m.value || m.dataset.auto)) { m.value = text; m.dataset.auto = 1; }
-    go(3);
+    go(4);
   };
   addEventListener('pick', render);
   addEventListener('langchange', () => show(false));
