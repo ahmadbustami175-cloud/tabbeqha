@@ -211,3 +211,38 @@ header .install:not([hidden])~.lang{margin-inline-start:0}
 @media(min-width:820px) and (min-height:501px){.wl{grid-template-areas:"logo logo" ". phone" "text phone" ". phone"}}
 @media(max-height:500px){.ios.try{--w:190px}}
 @media(max-height:520px) and (orientation:portrait){.wph .ios-row:nth-of-type(n+3),.wph2 .ios-row:nth-of-type(n+3){display:none}}
+/* ===== فوتر صفحة الترحيب ===== */
+.wfoot{position:relative;height:calc(100% - 118px);min-height:520px}
+.f-in{position:relative;box-sizing:border-box;height:100%;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);color:var(--fg)}
+.f-aurora{position:absolute;left:50%;top:50%;width:80vw;height:60%;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 22%,transparent),transparent 70%);filter:blur(60px);animation:f-breathe 8s ease-in-out infinite alternate;pointer-events:none}
+.f-grid{position:absolute;inset:0;pointer-events:none;background-size:60px 60px;background-image:linear-gradient(to right,color-mix(in srgb,var(--fg) 5%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--fg) 5%,transparent) 1px,transparent 1px);-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.f-giant{position:absolute;left:50%;bottom:0;translate:-50% 0;white-space:nowrap;font-size:min(30vw,27vh);line-height:1.25;font-weight:800;color:transparent;background:linear-gradient(color-mix(in srgb,var(--fg) 14%,transparent),transparent 75%);-webkit-background-clip:text;background-clip:text;pointer-events:none;user-select:none;opacity:var(--f,1);transform:translateY(calc((1 - var(--f,1))*10vh)) scale(calc(.8 + var(--f,1)*.2))}
+.f-marquee{position:relative;flex:none;margin-top:34px;overflow:hidden;direction:ltr;border-block:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);padding-block:12px;rotate:-2deg;scale:1.1}
+.f-track{display:flex;width:max-content;animation:f-run 40s linear infinite;font-size:13px;font-weight:600;white-space:nowrap}
+.f-track>div{display:flex;gap:28px;padding-inline:14px}
+.f-track i{font-style:normal;color:var(--ac);-webkit-text-stroke:.5px color-mix(in srgb,var(--fg) 45%,transparent)}
+.f-main{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:16px 18px;text-align:center}
+.f-main h2,.f-links{opacity:var(--g,1);transform:translateY(calc((1 - var(--g,1))*50px))}
+.f-main h2{margin:0;font-size:clamp(38px,11vw,88px);line-height:1.35;font-weight:800}
+.f-links{display:flex;flex-direction:column;gap:14px;width:100%}
+.f-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.f-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 22px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--fg) 6%,transparent),color-mix(in srgb,var(--fg) 2%,transparent));box-shadow:0 10px 30px -12px rgba(0,0,0,.35),inset 0 1px 1px color-mix(in srgb,var(--fg) 12%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--fg);font:600 14px/1.4 Alexandria,Tahoma,sans-serif;text-decoration:none;cursor:pointer}
+.f-pill:hover{border-color:color-mix(in srgb,var(--fg) 35%,transparent)}
+.f-pill.main{background:var(--ac);color:var(--on);border-color:transparent;font-weight:800}
+.f-pill[hidden]{display:none}
+.f-bar{position:relative;flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:0 18px 14px;font-size:12px}
+.f-bar p{margin:0}
+.f-top{width:46px;min-height:46px;padding:0}
+.f-top svg{width:20px;height:20px;transition:translate .3s}
+.f-top:hover svg{translate:0 -5px}
+@keyframes f-breathe{from{scale:1;opacity:.6}to{scale:1.1;opacity:1}}
+@keyframes f-run{to{transform:translateX(-50%)}}
+/* الستارة: الفوتر ثابت ورا الصفحة وبينكشف مع السكرول (للشاشات الطويلة بس) */
+@media(min-height:640px){
+ .wfoot{clip-path:inset(0);min-height:0}
+ .f-in{position:fixed;left:0;right:0;bottom:118px;height:calc(100% - 118px)}
+}
+@media(orientation:landscape) and (max-height:500px){.wfoot{height:auto;min-height:420px}.f-in{min-height:420px}}
+@media(prefers-reduced-motion:reduce){.f-aurora,.f-track{animation:none}}
+/* كل عبارة بالشريط بتنقرأ باتجاه لغتها */
+[dir=rtl] .f-track span{direction:rtl;unicode-bidi:isolate}
