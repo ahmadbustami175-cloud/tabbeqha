@@ -363,3 +363,81 @@ header .install:not([hidden])~.lang{margin-inline-start:0}
 .s-slot.new em{background:var(--ac);color:var(--on);border-radius:9cqw;padding:.3cqw 2.5cqw;opacity:1;font-weight:800}
 .s-nav{margin-top:auto;display:flex;justify-content:space-around;border-top:1px solid var(--line);padding-top:2.5cqw;font-size:4.2cqw}
 .s-nav span{opacity:.6}.s-nav .on{opacity:1;font-weight:800;border-bottom:1cqw solid var(--ac)}
+/* شاشات المحل */
+.s-pic{display:grid;place-items:center;background:var(--soft);border-radius:3.5cqw}
+.s-pic svg{width:55%;height:55%;fill:currentColor}
+.s-search{background:var(--soft);border-radius:9cqw;padding:1.6cqw 4cqw;font-size:4.4cqw;margin:2cqw 0}
+.s-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5cqw;line-height:1.35}
+.s-grid>div{display:flex;flex-direction:column;font-size:4.3cqw}
+.s-grid .s-pic{height:27cqw;margin-bottom:1cqw}
+.s-grid b,.s-head b[dir]{text-align:start;font-weight:800}
+[dir=rtl] .s-grid b{text-align:right}
+.s-grid>div:nth-child(3n+1) .s-pic{background:var(--ac);color:var(--on)}
+.pg .s-hero{height:58cqw;flex:none;border-radius:6cqw;background:var(--ac);color:var(--on);margin-bottom:3cqw}
+.s-head{display:flex;justify-content:space-between;align-items:center;gap:2cqw}
+.pg>.s-head{font-size:6.5cqw}
+.s-start{text-align:start}
+.s-colors{display:flex;gap:3cqw;margin-bottom:1cqw}
+.s-colors i{width:8cqw;height:8cqw;border-radius:50%;background:var(--ac)}
+.s-colors i:nth-child(2){background:var(--fg)}
+.s-colors i:nth-child(3){background:#8e8e93}
+.s-colors .on{box-shadow:0 0 0 .6cqw var(--bg),0 0 0 1.4cqw var(--fg)}
+.s-sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;direction:ltr;margin-bottom:2cqw}
+.s-sizes>span{border:1px solid var(--line);border-radius:3cqw;text-align:center;padding:1.4cqw 0;font-size:4.6cqw}
+.s-sizes>.on{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:800}
+.s-order{display:grid;grid-template-columns:15cqw 1fr auto;gap:3cqw;align-items:center;padding:3cqw;margin-bottom:2.5cqw;border:1.5px solid var(--line);border-radius:4cqw;line-height:1.45}
+.s-order .s-pic{height:15cqw}
+.s-order div>span{display:block;font-size:4.2cqw;opacity:.7}
+.s-order div>span span{display:inline}
+.s-end{text-align:center}
+.s-end em{display:block;font-style:normal;font-size:3.8cqw;opacity:.7}
+.s-order.new{border-color:var(--ac)}
+.s-order.new em{background:var(--ac);color:var(--on);border-radius:9cqw;padding:0 2.5cqw;opacity:1;font-weight:800}
+/* شاشات المطعم */
+.s-tabs{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);margin:1cqw 0 2cqw;font-size:4.4cqw}
+.s-tabs>span{padding-bottom:1.6cqw;opacity:.6}
+.s-tabs>.on{opacity:1;font-weight:800;border-bottom:1.2cqw solid var(--ac)}
+.s-dish{display:grid;grid-template-columns:19cqw 1fr auto;gap:3cqw;align-items:center;padding:2.4cqw 0;border-bottom:1px solid var(--line);line-height:1.4}
+.s-dish .s-pic{height:19cqw;border-radius:50%}
+.s-dish div>span{display:block;font-size:3.9cqw;opacity:.65}
+.s-dish div>b[dir]{font-size:4.4cqw;text-align:start}
+[dir=rtl] .s-dish div>b[dir]{text-align:right}
+.s-dish i,.s-table i{font-style:normal;width:8cqw;height:8cqw;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800}
+.s-dish i.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.s-cart{display:flex;justify-content:space-between;margin-top:auto;background:var(--ac);color:var(--on);border-radius:4cqw;padding:3.4cqw 4cqw;font-weight:800}
+.s-table{background:var(--fg);color:var(--bg);border-radius:5cqw;text-align:center;padding:2cqw;margin:2cqw 0}
+.s-table>div{display:flex;justify-content:center;align-items:center;gap:8cqw;direction:ltr}
+.s-table b{font-size:15cqw;line-height:1.2}
+.s-note{border:1.5px dashed var(--line);border-radius:3.5cqw;padding:2cqw 4cqw;margin-top:2.5cqw;font-size:4.4cqw}
+.pg .s-total{border:0;font-weight:800;font-size:5.6cqw}
+.pg .s-total>span{opacity:1}
+.s-line>span b,.s-head>span b{display:inline;margin-inline-end:1cqw}
+.s-kit{display:grid;grid-template-columns:11cqw 1fr;gap:3cqw;padding:3cqw;margin-bottom:2.5cqw;border-radius:4cqw;background:var(--soft);line-height:1.5}
+.s-kit>strong{display:grid;place-items:center;border-radius:3cqw;background:var(--bg);font-size:7cqw}
+.s-kit>div>span{display:block;font-size:4.4cqw}
+.s-kit>div>span span{display:inline}
+.s-kit em{font-style:normal;font-size:3.8cqw;opacity:.7}
+.s-kit.now{box-shadow:0 0 0 1.5px var(--ac)}
+.s-kit.now>strong,.s-kit.now em{background:var(--ac);color:var(--on)}
+.s-kit.now em{opacity:1;font-weight:800;border-radius:9cqw;padding:0 2.5cqw}
+/* شاشات "شيء آخر" */
+.s-banner{background:var(--ac);color:var(--on);border-radius:5cqw;padding:7cqw 5cqw;margin:1cqw 0 2cqw}
+.pg .s-banner .ios-title{margin-bottom:1cqw;font-size:9cqw;overflow-wrap:anywhere}
+.s-banner>span{font-size:4.6cqw}
+.s-tiles{display:grid;grid-template-columns:1fr 1fr;gap:2.5cqw}
+.s-tiles>div{border:1.5px solid var(--line);border-radius:4cqw;padding:3.5cqw;display:flex;flex-direction:column;align-items:center;gap:1cqw;font-size:4.4cqw}
+.s-tiles svg,.s-ok svg{stroke-linecap:round;stroke-linejoin:round}
+.s-tiles svg{width:10cqw;height:10cqw;fill:none;stroke:currentColor;stroke-width:1.7}
+.s-seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:4cqw;padding:1cqw;margin:2cqw 0 1cqw;text-align:center}
+.s-seg>span{border-radius:3cqw;padding:1cqw;font-size:4.6cqw}
+.s-seg>.on{background:var(--bg);font-weight:800}
+.s-label{font-size:4cqw;opacity:.65;margin-top:1cqw}
+.s-field{border:1.5px solid var(--line);border-radius:3cqw;padding:1.4cqw 3.5cqw;font-size:4.6cqw}
+[dir=rtl] .s-field[dir=ltr]{text-align:right}
+.s-area{min-height:17cqw}
+.s-msg{display:grid;grid-template-columns:12cqw 1fr auto;gap:3cqw;align-items:center;padding:3.2cqw 0;border-bottom:1px solid var(--line);line-height:1.45}
+.s-msg i{font-style:normal;width:12cqw;height:12cqw;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800}
+.s-msg.new i{background:var(--ac);color:var(--on)}
+.s-msg div>span{display:block;font-size:4.1cqw;opacity:.65}
+.s-msg.new div>span{opacity:1;font-weight:600}
+.s-msg time{font-size:3.6cqw;opacity:.6;align-self:start}

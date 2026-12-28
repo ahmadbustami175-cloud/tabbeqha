@@ -16,7 +16,7 @@ function paint() {
 }
 $('#mode').onclick = () => { saved = paint() === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('mode', saved); } catch (e) {} paint(); };
 media.addEventListener('change', paint);
-const cur = { p: 0, k: 'salon' };
+const cur = { p: 0, k: 'shop' };
 const title = k => tx(k, 'b', 'ios-title');
 const hl = (a, b) => '<div class="ios-card">' + tx(a, 'b') + tx(b) + '</div>';
 const row = (a, v) => '<div class="ios-row">' + tx(a) + '<i' + (STRINGS[v] ? ' data-t="' + v + '">' + esc(T(v)) : '>' + v) + '</i></div>';
