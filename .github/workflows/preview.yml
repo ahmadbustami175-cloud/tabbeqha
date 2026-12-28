@@ -1,0 +1,25 @@
+# رابط تجريبي (Preview) لفرع التعديل. ما بيلمس الموقع الأساسي.
+name: معاينة
+
+on:
+  push:
+    branches: [claude/welcome-hero]
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: جهّز ملفات الموقع بس
+        run: mkdir dist && cp -r index.html admin.html _worker.js manifest.webmanifest css js images icons dist/
+      - name: ارفع معاينة بـ Wrangler
+        run: npx --yes wrangler@4 pages deploy dist --project-name=tabbeqha --branch=preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 9045f628425c0fe6f34db5d87de67f91
