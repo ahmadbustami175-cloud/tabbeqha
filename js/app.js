@@ -10,38 +10,18 @@ function paint() {
   r.colorScheme = m;
   // صور عقارب بنفس وضع الموقع
   document.querySelectorAll('img[data-shot]').forEach(i => { const src = 'images/aqareb-' + i.dataset.shot + (m === 'dark' ? '' : '-light') + '.webp'; if (i.getAttribute('src') !== src) i.setAttribute('src', src); });
-  const label = m === 'dark' ? 'mode.light' : 'mode.dark';
-  $('#mode').dataset.t = label; $('#mode').textContent = T(label);
+  $('#mode').setAttribute('aria-checked', m === 'dark');
   return m;
 }
-$('#mode').onclick = () => { saved = paint() === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('mode', saved); } catch (e) {} paint(); };
+$('#mode').onclick = () => { saved = paint() === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('mode', saved); } catch (e) {} paint(); const b = $('#mode'); b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); };
 media.addEventListener('change', paint);
 const cur = { p: 0, k: 'shop' };
-const title = k => tx(k, 'b', 'ios-title');
-const hl = (a, b) => '<div class="ios-card">' + tx(a, 'b') + tx(b) + '</div>';
-const row = (a, v) => '<div class="ios-row">' + tx(a) + '<i' + (STRINGS[v] ? ' data-t="' + v + '">' + esc(T(v)) : '>' + v) + '</i></div>';
-const cta = k => tx(k, 'div', 'ios-cta');
-const screens = {
- shop: () => [title('s.shop'), hl('s.new', 's.browse'), row('s.shirt', '12$'), row('s.shoe', '30$'), row('s.bag', '18$'), cta('s.wa')],
- salon: () => [title('w.salon'), hl('w.book', 's.pick'), row('w.cut', '10:00'), row('w.dye', '12:30'), row('w.style', '4:00'), cta('s.confirm')],
- other: () => ['<b class="ios-title" id="oname" data-t="s.other">' + esc(T('s.other')) + '</b>', hl('s.fit', 's.screens'), row('s.services', 's.sorted'), row('s.orders', 's.onep'), cta('s.contact')],
- food: () => [title('s.food'), hl('s.menu', 's.prices'), row('s.dish', 's.avail'), row('s.grill', 's.avail'), row('s.sweet', 's.out'), cta('s.send')]
-};
+// شاشات قسم "جرّب" بملف try.js
 function pick(k) {
   cur.k = k;
-  $('#scr').innerHTML = screens[k]().map((h, i) => '<div style="--i:' + i + '">' + h + '</div>').join('');
   $$('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
-  $('#otherBox').hidden = k !== 'other';
-  if (k === 'other') name();
   dispatchEvent(new Event('pick'));
 }
-function name() {
-  const v = $('#o').value.trim(), t = $('#oname');
-  if (!t) return;
-  if (v) delete t.dataset.t; else t.dataset.t = 's.other'; // اسم كتبه الزائر ما بينترجم
-  t.textContent = v || T('s.other');
-}
-$('#o').oninput = () => { name(); const v = $('#o').value.trim(), m = $('#m'); if (!m.value || m.dataset.auto) { m.value = v ? T('other.msg') + v : ''; m.dataset.auto = 1; } };
 $('#m').oninput = () => delete $('#m').dataset.auto;
 const pages = $$('.page'), tabs = $$('.tabs [data-p]');
 function go(p) {
