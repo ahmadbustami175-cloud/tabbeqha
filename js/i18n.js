@@ -32,6 +32,7 @@ const STRINGS = {
   's.pick': ['اختار الوقت المناسب', 'Pick a good time'], 's.confirm': ['ثبّت الحجز', 'Confirm booking'],
   's.other': ['فكرتك', 'Your idea'], 's.fit': ['على مقاس شغلك', 'Fitted to your work'], 's.screens': ['الشاشات حسب اللي بتحتاجه', 'Screens based on what you need'], 's.services': ['خدماتك', 'Your services'], 's.sorted': ['مرتّبة', 'Organized'], 's.orders': ['طلبات الزباين', 'Customer orders'], 's.onep': ['بمكان واحد', 'In one place'], 's.contact': ['تواصل معنا', 'Contact us'],
   's.food': ['مطعمك', 'Your restaurant'], 's.menu': ['منيو اليوم', 'Today\u2019s menu'], 's.prices': ['أسعار محدّثة', 'Up-to-date prices'], 's.dish': ['طبق اليوم', 'Dish of the day'], 's.grill': ['مشاوي', 'Grills'], 's.sweet': ['حلو البيت', 'House dessert'], 's.avail': ['متوفر', 'Available'], 's.out': ['خلص', 'Sold out'], 's.send': ['ابعت الطلب', 'Send order'],
+  'col.cap': ['طاقية', 'Cap'], 'col.total': ['المجموع', 'Total'],
   'c.shop': ['محل: البضاعة والطلب', 'Shop: products and orders'], 'c.food': ['مطعم: المنيو والطلبات', 'Restaurant: menu and orders'], 'c.gym': ['نادي: الاشتراكات والمواعيد', 'Gym: memberships and times'],
   'c.table': ['اطلب من الطاولة', 'Order from the table'], 'c.burger': ['برجر', 'Burger'], 'c.pizza': ['بيتزا', 'Pizza'], 'c.juice': ['عصير', 'Juice'],
   'c.yourgym': ['ناديك', 'Your gym'], 'c.active': ['اشتراكك فعّال', 'Membership active'], 'c.weights': ['حديد', 'Weights'], 'c.fitness': ['لياقة', 'Fitness'], 'c.swim': ['سباحة', 'Swimming']

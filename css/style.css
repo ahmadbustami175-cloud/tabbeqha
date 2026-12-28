@@ -217,6 +217,7 @@ header .install:not([hidden])~.lang{margin-inline-start:0}
 /* موبايل بالعرض: الشاشة قصيرة، فالنص جنب التلفون والأزرار جنب بعض */
 @media(orientation:landscape) and (max-height:500px){
  .whero{height:220vh;height:220dvh}.wl{height:calc(100vh - 64px);height:calc(100dvh - 64px);padding-block:8px 4px}.wstage{inset:48px 0 4px}.wtext{gap:2px}.wtext p{font-size:13px}
+ .wph .ios-row,.wph .m-times,.wph .m-dish:nth-of-type(n+2),.wph .m-grid .m-item:nth-child(n+3){display:none}
  .wlogo .lang,.wlogo .install{margin-block:0}
  .wact{height:64px;flex-direction:row;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 16px;padding-top:6px!important}
  .wact>*{width:auto;margin-inline:0}.wact .btn{min-height:46px;padding-inline:26px}.wact #wmsg:empty{display:none}
