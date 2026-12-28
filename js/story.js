@@ -70,12 +70,29 @@
     const sw = q('.wsw').getBoundingClientRect();
     const t = Math.min(.999, clamp((top - sw.top) / (sw.height - H))) * 3, n = Math.floor(t), sp = q('#wph2');
     if (n !== k) { k = n; sp.classList.remove('swap'); sp.innerHTML = kinds[n][1](); void sp.offsetWidth; if (n) sp.classList.add('swap'); const cap = q('#wcap'); cap.dataset.t = kinds[n][0]; cap.textContent = T(kinds[n][0]); }
-    // أول موبايل بيتركّب قطعة قطعة مع السكرول، والباقي بيتبدّلوا جاهزين
-    const count = calm || n ? Infinity : 1 + Math.floor(t * 1.35 * sp.children.length);
-    [...sp.children].forEach((part, i) => part.classList.toggle('off', i >= count));
+    stand(H, top);
     w.querySelectorAll('[data-p]').forEach(sec => sec.style.setProperty('--k', clamp((H * .95 - (sec.getBoundingClientRect().top - top)) / (H * .75)).toFixed(3)));
     w.querySelectorAll('#wsteps li').forEach(li => li.classList.toggle('on', li.getBoundingClientRect().top - top < H * .68));
     const end = q('.wend'); end.classList.toggle('on', end.getBoundingClientRect().top - top < H * .45);
+  }
+  // التلفون بيبدأ نايم لورا وبيوقف مع النزول، وبيخلص لما يوصل نص الشاشة
+  function stand(H, top) {
+    const tilt = innerWidth <= 760 || innerHeight <= 500 ? 15 : 25;
+    // المواقع من العناصر اللي ما بتتحرك، عشان الميلان ما يأثّر على الحساب
+    const pose = (el, a, heading, end = '') => {
+      el.style.transform = calm || a >= 1 ? '' : `perspective(1000px) rotateX(${(1 - a) * tilt}deg) scale(${.85 + .15 * a}) ${end}`;
+      if (heading) heading.forEach(h => h.style.transform = calm || a >= 1 ? '' : `translateY(${(1 - a) * 28}px)`);
+    };
+    // "ومش بس صالونات": بيوقف قبل ما تبدأ الشاشة تتبدل (التبديل ببلش لما القسم يثبت)
+    const box = q('.story-phone').getBoundingClientRect(), stick = q('.wstick').getBoundingClientRect();
+    const mid = box.top - top + box.height / 2, done = Math.max(H / 2, box.top - stick.top + box.height / 2);
+    pose(q('.ios.wph2'), clamp((H - mid) / Math.max(1, H - done)), [q('.wstick h2')]);
+    // عقارب: التلفونين ورا بعض، وبيستقروا على ميلانهم
+    const pair = q('.wpair'), y = pair.getBoundingClientRect().top - top, heads = [...w.querySelectorAll('.waq > h2, .waq > p')];
+    [['#wa1', 0, 'rotate(4deg)'], ['#wa2', .08, 'rotate(-4deg)']].forEach(([id, late, end], i) => {
+      const img = q(id), c = y + img.offsetTop - pair.offsetTop + img.offsetHeight / 2;
+      pose(img, clamp((H * (1 - late) - c) / (H * .42)), i ? null : heads, end);
+    });
   }
   const relayout = () => { layout(); frame(); };
   let queued = false;
@@ -84,4 +101,5 @@
   document.fonts.ready.then(relayout); document.fonts.addEventListener('loadingdone', relayout);
   addEventListener('langchange', () => { list(); k = -1; show(false); relayout(); });
   show(false); relayout();
+  w.querySelectorAll('.wpair img').forEach(i => i.addEventListener('load', frame));
 })();
