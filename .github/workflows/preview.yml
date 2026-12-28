@@ -1,9 +1,9 @@
-# رابط تجريبي (Preview) لفرع التعديل. ما بيلمس الموقع الأساسي.
-name: معاينة
+# رابط تجريبي لحاله لتجربة React. ما بيلمس الموقع الأساسي ولا رابط preview.
+name: معاينة React
 
 on:
   push:
-    branches: [claude/welcome-hero]
+    branches: [react-test]
 
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
       - name: جهّز ملفات الموقع بس
         run: mkdir dist && cp -r index.html admin.html _worker.js manifest.webmanifest css js images icons dist/
       - name: ارفع معاينة بـ Wrangler
-        run: npx --yes wrangler@4 pages deploy dist --project-name=tabbeqha --branch=preview
+        run: npx --yes wrangler@4 pages deploy dist --project-name=tabbeqha --branch=react-test
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 9045f628425c0fe6f34db5d87de67f91

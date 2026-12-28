@@ -7,6 +7,7 @@
 <meta name="claude:search" content="موقع طبّقها لعمل المواقع وتطبيقات الويب حسب الطلب. أربع أقسام زي التطبيق، وأبيض أو أسود مع ليموني.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/threads-react.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
@@ -17,7 +18,7 @@
 <script>if (window.FIREBASE_CONFIG.apiKey) document.documentElement.classList.add('wait');</script>
 </head>
 <body>
-<canvas id="threads" aria-hidden="true"></canvas>
+<div id="threads" aria-hidden="true"></div>
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wt" hidden><div class="whero"><div class="wl">
 <div class="wlogo"><svg class="bulb" viewBox="0 0 300 390" aria-hidden="true"><path d="M150 20 C70 20 20 80 20 148 C20 200 50 228 76 258 C90 274 96 288 96 302 H204 C204 288 210 274 224 258 C250 228 280 200 280 148 C280 80 230 20 150 20 Z" fill="#C9F25B"/><rect x="96" y="320" width="108" height="26" rx="13" fill="currentColor"/><rect x="116" y="362" width="68" height="24" rx="12" fill="currentColor"/><path d="M108 110 L68 150 L108 190 M192 110 L232 150 L192 190 M168 96 L132 204" fill="none" stroke="#17182E" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="brand">طبّقها</span><button type="button" class="install" data-t="install" hidden>تثبيت</button><button type="button" class="lang"></button></div>
 <div class="wtext"><h1 id="wt" data-tk="w.title"></h1><p data-t="w.sub">احكيلنا فكرتك، ومنعملها موقع أو تطبيق ويب.</p></div>
@@ -66,7 +67,7 @@
 <script src="js/auth.js"></script>
 <script src="js/story.js"></script>
 <script src="js/footer.js"></script>
-<script src="js/threads.js"></script>
+<script type="module" src="js/threads-react.js"></script>
 <script src="js/calc.js"></script>
 <script src="js/content.js"></script>
 <script src="js/edit.js"></script>
