@@ -6,8 +6,17 @@ const SCHEMA = [
   `create table if not exists projects (id serial primary key, name_ar text not null, name_en text not null default '', desc_ar text not null default '',
      desc_en text not null default '', url text not null default '', image text not null default '', updated_at timestamptz not null default now())`,
   `create table if not exists requests (id serial primary key, name text not null, contact text not null, message text not null,
-     status text not null default 'new', created_at timestamptz not null default now())`
+     status text not null default 'new', created_at timestamptz not null default now())`,
+  // أعمدة الحسابات: بتنضاف على الجدول الموجود بدون ما تلمس الطلبات القديمة
+  ...['uid text', 'claim text', 'work text', 'need text', 'price text', 'budget text', 'app_name text', 'app_url text', 'delivered_at timestamptz']
+    .map(column => 'alter table requests add column if not exists ' + column),
+  `create index if not exists requests_uid on requests (uid)`
 ];
+// مراحل الفكرة بالترتيب. الحالات القديمة: "تواصلنا" لسا أول مرحلة، و"خلص" يعني جاهز
+const STAGES = ['new', 'agreed', 'sample', 'started', 'ready'];
+const stage = status => ({ contacted: 'new', done: 'ready' })[status] || (STAGES.includes(status) ? status : 'new');
+const hex = buffer => [...new Uint8Array(buffer)].map(b => b.toString(16).padStart(2, '0')).join('');
+const sha = async text => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
 
 class Fail extends Error { constructor(status, code) { super(code); this.status = status; } }
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
@@ -22,19 +31,24 @@ async function publicKey(kid) {
   return keys.find(k => k.kid === kid);
 }
 
-// صاحب الموقع بس: توكن Firebase موقّع من Google، وإيميله هو ADMIN_EMAIL
-export async function isAdmin(request, env) {
+// مين الزبون؟ من توكن Firebase الموقّع من Google بس. أي رقم حساب بييجي من المتصفح ما إله قيمة
+export async function verify(request) {
   try {
     const [h, p, sig] = (request.headers.get('authorization') || '').replace(/^Bearer /, '').split('.');
     const head = part(h), c = part(p), now = Date.now() / 1000;
-    if (head.alg !== 'RS256') return false;
+    if (head.alg !== 'RS256') return null;
     const jwk = await publicKey(head.kid);
     const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
-    if (!await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, bytes(sig), new TextEncoder().encode(h + '.' + p))) return false;
-    return c.aud === PROJECT && c.iss === 'https://securetoken.google.com/' + PROJECT && c.exp > now && c.iat < now + 300 && !!c.sub
-      && c.firebase?.sign_in_provider === 'google.com' && c.email_verified === true
-      && !!env.ADMIN_EMAIL && c.email.toLowerCase() === env.ADMIN_EMAIL.trim().toLowerCase();
-  } catch (e) { return false; }
+    if (!await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, bytes(sig), new TextEncoder().encode(h + '.' + p))) return null;
+    const ok = c.aud === PROJECT && c.iss === 'https://securetoken.google.com/' + PROJECT && c.exp > now && c.iat < now + 300 && typeof c.sub === 'string' && !!c.sub
+      && c.firebase?.sign_in_provider === 'google.com' && c.email_verified === true;
+    return ok ? c : null;
+  } catch (e) { return null; }
+}
+// صاحب الموقع بس: إيميله هو ADMIN_EMAIL (إعداد سري بـ Cloudflare)
+export async function isAdmin(request, env) {
+  const c = await verify(request);
+  return !!c && !!env.ADMIN_EMAIL && String(c.email).toLowerCase() === env.ADMIN_EMAIL.trim().toLowerCase();
 }
 
 const str = (v, max, required) => {
@@ -59,7 +73,15 @@ export function makeWorker(connect) {
   return {
     async fetch(request, env) {
       const { pathname } = new URL(request.url), method = request.method;
-      if (!pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+      if (!pathname.startsWith('/api/')) {
+        const page = await env.ASSETS.fetch(request);
+        // لوحة صاحب الموقع: ممنوع محركات البحث تفهرسها
+        if (!/^\/admin(\.html)?\/?$/.test(pathname)) return page;
+        const hidden = new Response(page.body, page);
+        hidden.headers.set('x-robots-tag', 'noindex, nofollow');
+        hidden.headers.set('cache-control', 'no-store');
+        return hidden;
+      }
       // فحص سريع: بيقول إذا المتغيرات موجودة، بدون ما يعرض قيمها
       if (pathname === '/api/ping') return json({ ok: true, DATABASE_URL: !!env.DATABASE_URL, DIRECT_URL: !!env.DIRECT_URL, ADMIN_EMAIL: !!env.ADMIN_EMAIL });
 
@@ -67,13 +89,14 @@ export function makeWorker(connect) {
         if (!env.DATABASE_URL) throw new Fail(503, 'no_database');
         const run = connect(env.DATABASE_URL);
         try { return await run(text, params); } catch (e) {
-          if (e.code !== '42P01') throw e; // الجداول لسا مش معمولة
+          if (e.code !== '42P01' && e.code !== '42703') throw e; // جدول أو عمود لسا مش معمول
           const direct = connect(env.DIRECT_URL || env.DATABASE_URL);
           for (const q of SCHEMA) await direct(q, []);
           return run(text, params);
         }
       };
       const guard = async () => { if (!await isAdmin(request, env)) throw new Fail(403, 'forbidden'); };
+      const customer = async () => { const c = await verify(request); if (!c) throw new Fail(401, 'sign_in'); return c.sub; };
       const [, , name, id] = pathname.split('/');
       const num = () => { if (!/^\d{1,9}$/.test(id || '')) throw new Fail(404, 'not_found'); return Number(id); };
 
@@ -114,18 +137,53 @@ export function makeWorker(connect) {
           }
           if (method === 'DELETE') { await db('delete from projects where id = $1', [num()]); return json({ ok: true }); }
         }
+        // أفكار وتطبيقات صاحب التوكن بس
+        if (name === 'mine' && method === 'GET') {
+          const uid = await customer();
+          const rows = await db('select id, message, status, app_name, app_url, delivered_at, created_at from requests where uid = $1 order by created_at desc, id desc limit 100', [uid]);
+          return json({
+            ideas: rows.map(r => ({ id: r.id, line: r.message.split('\n')[0].slice(0, 140), status: stage(r.status), created_at: r.created_at })),
+            apps: rows.filter(r => r.app_url).map(r => ({ id: r.id, name: r.app_name, url: r.app_url, delivered_at: r.delivered_at }))
+          });
+        }
+        // ربط فكرة انبعتت بدون دخول: بدها السر اللي رجع لنفس المتصفح وقت الإرسال
+        if (name === 'claim' && method === 'POST') {
+          const uid = await customer(), b = await body(request), claim = str(b.claim, 64, true);
+          if (!Number.isInteger(b.id) || b.id < 1 || b.id > 999999999) throw new Fail(400, 'bad_input');
+          const done = await db(`update requests set uid = $1, claim = null where id = $2 and claim = $3 and uid is null
+            and created_at > now() - interval '7 days' returning id`, [uid, b.id, await sha(claim)]);
+          if (!done.length) throw new Fail(404, 'not_found');
+          return json({ ok: true });
+        }
         if (name === 'requests') {
           if (method === 'POST' && !id) {
             const b = await body(request);
-            await db('insert into requests (name, contact, message) values ($1,$2,$3)', [str(b.name, 100, true), str(b.contact, 100, true), str(b.message, 3000, true)]);
-            return json({ ok: true }, 201);
+            const values = [str(b.name, 100, true), str(b.contact, 100, true), str(b.message, 3000, true),
+              ...[b.work, b.need, b.price, b.budget].map(v => str(v, 100) || null)];
+            const uid = (await verify(request))?.sub || null;
+            const claim = uid ? null : hex(crypto.getRandomValues(new Uint8Array(24)));
+            const [row] = await db('insert into requests (name, contact, message, work, need, price, budget, uid, claim) values ($1,$2,$3,$4,$5,$6,$7,$8,$9) returning id',
+              [...values, uid, claim && await sha(claim)]);
+            return json(claim ? { ok: true, id: row.id, claim } : { ok: true, id: row.id }, 201);
           }
           await guard();
-          if (method === 'GET' && !id) return json(await db('select id, name, contact, message, status, created_at from requests order by created_at desc limit 500'));
+          if (method === 'GET' && !id) {
+            const rows = await db(`select id, name, contact, message, status, created_at, work, need, price, budget, app_name, app_url, delivered_at,
+              uid is not null as linked from requests order by created_at desc, id desc limit 500`);
+            return json(rows.map(r => ({ ...r, status: stage(r.status) })));
+          }
           if (method === 'PATCH') {
-            const { status } = await body(request);
-            if (!['new', 'contacted', 'done'].includes(status)) throw new Fail(400, 'bad_input');
-            await db('update requests set status = $1 where id = $2', [status, num()]);
+            const b = await body(request);
+            if (b.status !== undefined) {
+              if (!STAGES.includes(b.status)) throw new Fail(400, 'bad_input');
+              await db('update requests set status = $1 where id = $2', [b.status, num()]);
+            } else {
+              const appName = str(b.app_name, 80), url = str(b.app_url, 500);
+              if (url && !/^https?:\/\/[^\s]+$/i.test(url)) throw new Fail(400, 'bad_url');
+              if (!!url !== !!appName) throw new Fail(400, 'bad_input');
+              await db(`update requests set app_name = $1, app_url = $2,
+                delivered_at = case when $2::text is null then null else coalesce(delivered_at, now()) end where id = $3`, [appName || null, url || null, num()]);
+            }
             return json({ ok: true });
           }
           if (method === 'DELETE') { await db('delete from requests where id = $1', [num()]); return json({ ok: true }); }

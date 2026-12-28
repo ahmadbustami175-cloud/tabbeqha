@@ -363,3 +363,54 @@ body:has(#welcome:not([hidden])) #app{visibility:hidden}
 .wph .bk,.wph2 .bk{top:8px}
 /* أضيق شاشات (280px): التبويبات الخمسة لازم يبينوا كلهم */
 @media(max-width:300px){.tabs{inset-inline:4px;padding:3px;gap:1px}.tabs button{padding:0 2px;font-size:11px;min-width:0}}
+
+/* ===== قائمة الحساب ===== */
+#signout{display:none}
+.acct{flex:none;width:44px;height:44px;padding:0;border:2px solid var(--line);border-radius:50%;background:var(--bg);display:grid;place-items:center;overflow:hidden;margin-inline-start:auto}
+header .install:not([hidden])~.acct{margin-inline-start:0}
+.acct svg{width:22px;height:22px}
+.acct img,.me-av img{width:100%;height:100%;object-fit:cover}
+.av-l{width:100%;height:100%;display:grid;place-items:center;background:var(--ac);color:var(--on);font-weight:800;line-height:1}
+.me-back{position:fixed;inset:0;z-index:70}
+.me{position:fixed;z-index:71;box-sizing:border-box;width:min(340px,calc(100vw - 20px));overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--fg);border:2px solid var(--line);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.28);animation:me-pop .18s var(--out)}
+.me:focus{outline:none}
+.me-body{padding:18px;display:grid;gap:14px}
+.me-grab{display:none}
+.me h3{font-size:14px;font-weight:800;margin:0 0 6px}
+.me p{margin:0;line-height:1.7}
+.me ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.me li{background:var(--soft);border-radius:12px;padding:10px 12px;display:grid;gap:6px;overflow-wrap:anywhere}
+.me li p{font-weight:500;font-size:14px}
+.me small{font-size:12px;line-height:1.6}
+.me section+section{margin-top:14px}
+.me-empty{font-size:14px}
+.me-note:empty{display:none}
+.me-who{display:flex;align-items:center;gap:12px;font-weight:800;overflow-wrap:anywhere}
+.me-av{flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden}
+.me-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.me-bar i{height:6px;border-radius:3px;background:var(--line)}
+.me-bar i.on{background:var(--ac)}
+.me li.me-app{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.me-app div{display:grid}
+.me-btn,.me-open,.me-seg button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:500 14px Alexandria,Tahoma,sans-serif;text-decoration:none;cursor:pointer}
+.me-btn.main,.me-open,.me-seg button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:800}
+.me-open{flex:none}
+.me-sets{display:grid;gap:12px;border-top:2px solid var(--line);padding-top:14px}
+.me-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.me :focus-visible,.acct:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.me-wait{display:grid;gap:8px}
+.me-wait i{height:56px;border-radius:12px;background:var(--soft);animation:me-wait 1s ease-in-out infinite alternate}
+.me-fail{display:grid;gap:10px;justify-items:start}
+body.me-on .adminbar{display:none}
+#follow{margin-top:10px;display:grid;gap:10px;justify-items:start}
+#follow p{margin:0}
+@keyframes me-pop{from{opacity:0;transform:translateY(-6px)}}
+@keyframes me-up{from{transform:translateY(100%)}}
+@keyframes me-wait{to{opacity:.45}}
+@media(max-width:760px){
+.me-back{background:rgba(0,0,0,.45)}
+.me{left:0;right:0;bottom:0;width:auto;max-height:86dvh;border-width:2px 0 0;border-radius:24px 24px 0 0;animation:me-up .26s var(--out)}
+.me-grab{display:block;position:sticky;top:0;height:22px;background:var(--bg);touch-action:none}
+.me-grab::after{content:"";position:absolute;top:9px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:var(--line)}
+.me-body{padding:4px 18px calc(18px + env(safe-area-inset-bottom))}
+}

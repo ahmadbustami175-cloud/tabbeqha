@@ -1,7 +1,7 @@
 // لوحة التحكم. الحماية الحقيقية بالسيرفر (server/worker.js)، مش بهالملف.
 const SDK = 'https://www.gstatic.com/firebasejs/13.5.1/';
 const $ = id => document.getElementById(id);
-const STATUS = { new: 'جديد', contacted: 'تواصلنا', done: 'خلص' };
+const STATUS = { new: 'وصلتنا', agreed: 'اتفقنا', sample: 'النموذج جاهز', started: 'بدأنا الشغل', ready: 'جاهز' };
 let all = [], filter = 'all';
 
 const el = (tag, text, cls) => {
@@ -50,20 +50,45 @@ try {
         go.href = link[1]; go.target = '_blank'; go.rel = 'noopener';
         actions.append(go);
       }
-      const pick = el('select');
-      pick.setAttribute('aria-label', 'حالة الطلب');
-      pick.append(...Object.entries(STATUS).map(([v, t]) => new Option(t, v, false, v === r.status)));
-      pick.onchange = () => api('PATCH', 'requests/' + r.id, { status: pick.value })
-        .then(() => { r.status = pick.value; draw(); }, () => { pick.value = r.status; fail(); });
+      const stages = el('div', '', 'row');
+      stages.setAttribute('role', 'group'); stages.setAttribute('aria-label', 'حالة الطلب');
+      stages.append(...Object.entries(STATUS).map(([v, t]) => {
+        const b = el('button', t);
+        b.type = 'button'; b.setAttribute('aria-pressed', v === r.status);
+        b.onclick = () => api('PATCH', 'requests/' + r.id, { status: v }).then(() => { r.status = v; draw(); }, fail);
+        return b;
+      }));
+      // التطبيق الجاهز: اسمه ورابطه، وبيطلع للزبون بـ"تطبيقاتي"
+      const field = (label, value, props) => {
+        const input = Object.assign(el('input'), { value: value || '' }, props);
+        const box = el('label', label); box.append(input);
+        return [box, input];
+      };
+      const [nameBox, appName] = field('اسم التطبيق', r.app_name, { maxLength: 80 });
+      const [urlBox, appUrl] = field('رابط التطبيق', r.app_url, { type: 'url', maxLength: 500, dir: 'ltr', placeholder: 'https://' });
+      const save = el('button', 'احفظ التطبيق', 'main'), said = el('span', r.linked ? '' : 'هالطلب مش مربوط بحساب، فالزبون ما بيشوفه بالموقع.', 'hint');
+      const app = el('form', '', 'app');
+      app.noValidate = true; said.setAttribute('role', 'status');
+      app.append(nameBox, urlBox, save, said);
+      app.onsubmit = e => {
+        e.preventDefault();
+        const name = appName.value.trim(), url = appUrl.value.trim();
+        if (!name !== !url || (url && !/^https?:\/\/\S+$/i.test(url))) { said.textContent = 'عبّي الاسم والرابط مع بعض، والرابط ببلش بـ https://'; return; }
+        api('PATCH', 'requests/' + r.id, { app_name: name, app_url: url })
+          .then(() => { r.app_name = name; r.app_url = url; said.textContent = url ? 'انحفظ.' : 'انشال التطبيق.'; }, () => { said.textContent = 'ما انحفظ. جرّب كمان.'; });
+      };
+      const calc = [['شغله', r.work], ['شو بده', r.need], ['السعر', r.price], ['ميزانيته', r.budget]].filter(x => x[1]);
+      const picked = el('dl', '', 'calc');
+      for (const [k, v] of calc) picked.append(el('dt', k), el('dd', v));
       const del = el('button', 'حذف', 'del');
       del.type = 'button';
       del.onclick = () => {
         if (!confirm('تحذف طلب ' + r.name + '؟ ما بيرجع بعد الحذف.')) return;
         api('DELETE', 'requests/' + r.id).then(() => { all = all.filter(x => x !== r); draw(); }, fail);
       };
-      actions.append(pick, del);
+      actions.append(del);
       const when = r.created_at ? new Date(r.created_at).toLocaleString('ar', { dateStyle: 'medium', timeStyle: 'short' }) : '';
-      li.append(el('h2', r.name), el('time', when), Object.assign(el('div', r.contact, 'contact'), { dir: 'ltr' }), el('p', r.message, 'text'), actions);
+      li.append(el('h2', r.name), el('time', when), Object.assign(el('div', r.contact, 'contact'), { dir: 'ltr' }), el('p', r.message, 'text'), picked, stages, app, actions);
       return li;
     }));
   };

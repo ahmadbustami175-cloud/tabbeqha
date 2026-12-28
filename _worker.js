@@ -5295,8 +5295,15 @@ var SCHEMA = [
   `create table if not exists projects (id serial primary key, name_ar text not null, name_en text not null default '', desc_ar text not null default '',
      desc_en text not null default '', url text not null default '', image text not null default '', updated_at timestamptz not null default now())`,
   `create table if not exists requests (id serial primary key, name text not null, contact text not null, message text not null,
-     status text not null default 'new', created_at timestamptz not null default now())`
+     status text not null default 'new', created_at timestamptz not null default now())`,
+  // أعمدة الحسابات: بتنضاف على الجدول الموجود بدون ما تلمس الطلبات القديمة
+  ...["uid text", "claim text", "work text", "need text", "price text", "budget text", "app_name text", "app_url text", "delivered_at timestamptz"].map((column) => "alter table requests add column if not exists " + column),
+  `create index if not exists requests_uid on requests (uid)`
 ];
+var STAGES = ["new", "agreed", "sample", "started", "ready"];
+var stage = (status) => ({ contacted: "new", done: "ready" })[status] || (STAGES.includes(status) ? status : "new");
+var hex = (buffer) => [...new Uint8Array(buffer)].map((b2) => b2.toString(16).padStart(2, "0")).join("");
+var sha = async (text) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
 var Fail = class extends Error {
   constructor(status, code) {
     super(code);
@@ -5315,18 +5322,23 @@ async function publicKey(kid) {
   }
   return keys.find((k) => k.kid === kid);
 }
-async function isAdmin(request, env) {
+async function verify(request) {
   try {
     const [h2, p, sig] = (request.headers.get("authorization") || "").replace(/^Bearer /, "").split(".");
     const head = part(h2), c = part(p), now = Date.now() / 1e3;
-    if (head.alg !== "RS256") return false;
+    if (head.alg !== "RS256") return null;
     const jwk = await publicKey(head.kid);
     const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
-    if (!await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, bytes(sig), new TextEncoder().encode(h2 + "." + p))) return false;
-    return c.aud === PROJECT && c.iss === "https://securetoken.google.com/" + PROJECT && c.exp > now && c.iat < now + 300 && !!c.sub && c.firebase?.sign_in_provider === "google.com" && c.email_verified === true && !!env.ADMIN_EMAIL && c.email.toLowerCase() === env.ADMIN_EMAIL.trim().toLowerCase();
+    if (!await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, bytes(sig), new TextEncoder().encode(h2 + "." + p))) return null;
+    const ok = c.aud === PROJECT && c.iss === "https://securetoken.google.com/" + PROJECT && c.exp > now && c.iat < now + 300 && typeof c.sub === "string" && !!c.sub && c.firebase?.sign_in_provider === "google.com" && c.email_verified === true;
+    return ok ? c : null;
   } catch (e) {
-    return false;
+    return null;
   }
+}
+async function isAdmin(request, env) {
+  const c = await verify(request);
+  return !!c && !!env.ADMIN_EMAIL && String(c.email).toLowerCase() === env.ADMIN_EMAIL.trim().toLowerCase();
 }
 var str = (v2, max, required) => {
   if (v2 === void 0 || v2 === null) v2 = "";
@@ -5353,7 +5365,14 @@ function makeWorker(connect) {
   return {
     async fetch(request, env) {
       const { pathname } = new URL(request.url), method = request.method;
-      if (!pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+      if (!pathname.startsWith("/api/")) {
+        const page = await env.ASSETS.fetch(request);
+        if (!/^\/admin(\.html)?\/?$/.test(pathname)) return page;
+        const hidden = new Response(page.body, page);
+        hidden.headers.set("x-robots-tag", "noindex, nofollow");
+        hidden.headers.set("cache-control", "no-store");
+        return hidden;
+      }
       if (pathname === "/api/ping") return json({ ok: true, DATABASE_URL: !!env.DATABASE_URL, DIRECT_URL: !!env.DIRECT_URL, ADMIN_EMAIL: !!env.ADMIN_EMAIL });
       const db = async (text, params = []) => {
         if (!env.DATABASE_URL) throw new Fail(503, "no_database");
@@ -5361,7 +5380,7 @@ function makeWorker(connect) {
         try {
           return await run(text, params);
         } catch (e) {
-          if (e.code !== "42P01") throw e;
+          if (e.code !== "42P01" && e.code !== "42703") throw e;
           const direct = connect(env.DIRECT_URL || env.DATABASE_URL);
           for (const q of SCHEMA) await direct(q, []);
           return run(text, params);
@@ -5369,6 +5388,11 @@ function makeWorker(connect) {
       };
       const guard = async () => {
         if (!await isAdmin(request, env)) throw new Fail(403, "forbidden");
+      };
+      const customer = async () => {
+        const c = await verify(request);
+        if (!c) throw new Fail(401, "sign_in");
+        return c.sub;
       };
       const [, , name, id] = pathname.split("/");
       const num = () => {
@@ -5416,18 +5440,57 @@ function makeWorker(connect) {
             return json({ ok: true });
           }
         }
+        if (name === "mine" && method === "GET") {
+          const uid = await customer();
+          const rows = await db("select id, message, status, app_name, app_url, delivered_at, created_at from requests where uid = $1 order by created_at desc, id desc limit 100", [uid]);
+          return json({
+            ideas: rows.map((r) => ({ id: r.id, line: r.message.split("\n")[0].slice(0, 140), status: stage(r.status), created_at: r.created_at })),
+            apps: rows.filter((r) => r.app_url).map((r) => ({ id: r.id, name: r.app_name, url: r.app_url, delivered_at: r.delivered_at }))
+          });
+        }
+        if (name === "claim" && method === "POST") {
+          const uid = await customer(), b2 = await body(request), claim = str(b2.claim, 64, true);
+          if (!Number.isInteger(b2.id) || b2.id < 1 || b2.id > 999999999) throw new Fail(400, "bad_input");
+          const done = await db(`update requests set uid = $1, claim = null where id = $2 and claim = $3 and uid is null
+            and created_at > now() - interval '7 days' returning id`, [uid, b2.id, await sha(claim)]);
+          if (!done.length) throw new Fail(404, "not_found");
+          return json({ ok: true });
+        }
         if (name === "requests") {
           if (method === "POST" && !id) {
             const b2 = await body(request);
-            await db("insert into requests (name, contact, message) values ($1,$2,$3)", [str(b2.name, 100, true), str(b2.contact, 100, true), str(b2.message, 3e3, true)]);
-            return json({ ok: true }, 201);
+            const values = [
+              str(b2.name, 100, true),
+              str(b2.contact, 100, true),
+              str(b2.message, 3e3, true),
+              ...[b2.work, b2.need, b2.price, b2.budget].map((v2) => str(v2, 100) || null)
+            ];
+            const uid = (await verify(request))?.sub || null;
+            const claim = uid ? null : hex(crypto.getRandomValues(new Uint8Array(24)));
+            const [row] = await db(
+              "insert into requests (name, contact, message, work, need, price, budget, uid, claim) values ($1,$2,$3,$4,$5,$6,$7,$8,$9) returning id",
+              [...values, uid, claim && await sha(claim)]
+            );
+            return json(claim ? { ok: true, id: row.id, claim } : { ok: true, id: row.id }, 201);
           }
           await guard();
-          if (method === "GET" && !id) return json(await db("select id, name, contact, message, status, created_at from requests order by created_at desc limit 500"));
+          if (method === "GET" && !id) {
+            const rows = await db(`select id, name, contact, message, status, created_at, work, need, price, budget, app_name, app_url, delivered_at,
+              uid is not null as linked from requests order by created_at desc, id desc limit 500`);
+            return json(rows.map((r) => ({ ...r, status: stage(r.status) })));
+          }
           if (method === "PATCH") {
-            const { status } = await body(request);
-            if (!["new", "contacted", "done"].includes(status)) throw new Fail(400, "bad_input");
-            await db("update requests set status = $1 where id = $2", [status, num()]);
+            const b2 = await body(request);
+            if (b2.status !== void 0) {
+              if (!STAGES.includes(b2.status)) throw new Fail(400, "bad_input");
+              await db("update requests set status = $1 where id = $2", [b2.status, num()]);
+            } else {
+              const appName = str(b2.app_name, 80), url = str(b2.app_url, 500);
+              if (url && !/^https?:\/\/[^\s]+$/i.test(url)) throw new Fail(400, "bad_url");
+              if (!!url !== !!appName) throw new Fail(400, "bad_input");
+              await db(`update requests set app_name = $1, app_url = $2,
+                delivered_at = case when $2::text is null then null else coalesce(delivered_at, now()) end where id = $3`, [appName || null, url || null, num()]);
+            }
             return json({ ok: true });
           }
           if (method === "DELETE") {
