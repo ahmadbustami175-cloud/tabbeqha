@@ -20,9 +20,14 @@
   // الصورة بتكبر من البطاقة لصفحة المنتج (View Transitions، إذا المتصفح بيدعمها)
   function move(change, el) {
     if (!document.startViewTransition || calm.matches) return change();
+    // صورة وحدة بس بتحمل الاسم، وإلا المتصفح بيلغي الحركة وبيطلّع خطأ
+    view.querySelectorAll('.cd img').forEach(i => i.style.viewTransitionName = '');
     if (el) el.style.viewTransitionName = 'hero';
     phone.classList.add('vt');
-    document.startViewTransition(() => { if (el) el.style.viewTransitionName = ''; change(); }).finished.finally(() => phone.classList.remove('vt'));
+    const vt = document.startViewTransition(() => { if (el) el.style.viewTransitionName = ''; change(); });
+    // كبسات ورا بعض بتقطع الحركة: هاد عادي ومش خطأ
+    vt.ready.catch(() => {});
+    vt.finished.finally(() => { phone.classList.remove('vt'); view.querySelectorAll('.cd img').forEach(i => i.style.viewTransitionName = ''); }).catch(() => {});
   }
   function start(back) { clear(); Object.assign(s, { step: 1, chosen: [], error: -1, arrived: false, accepted: false }); render(back); }
   function owner() {

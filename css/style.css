@@ -357,3 +357,5 @@ body:has(#welcome:not([hidden])) #app{visibility:hidden}
 .wph .ios-body,.wph2 .ios-body{zoom:var(--z,1);position:relative;pointer-events:none}
 .wph .note,.wph2 .note{top:2px}
 .wph .bk,.wph2 .bk{top:8px}
+/* أضيق شاشات (280px): التبويبات الخمسة لازم يبينوا كلهم */
+@media(max-width:300px){.tabs{inset-inline:4px;padding:3px;gap:1px}.tabs button{padding:0 2px;font-size:11px;min-width:0}}
