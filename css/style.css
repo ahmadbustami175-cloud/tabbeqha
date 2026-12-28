@@ -42,6 +42,10 @@ main{flex:1;min-height:0;position:relative}
 #steps li{background:var(--soft);border-radius:12px 36px 12px 12px;padding:22px 16px}
 #steps span{display:block;font-size:48px;font-weight:800;line-height:1.2}
 #steps h3{font-size:17px}#steps p{font-size:14px;line-height:1.7}
+/* المربع الليموني: طبقة فوق البطاقات، والأرقام اللي عليها بلون نص الزر */
+.steps-wrap{position:relative}
+.stmark{position:absolute;inset:0;pointer-events:none;background:#C9F25B;color:var(--on);clip-path:inset(50%)}
+.stmark span{position:absolute;display:block;white-space:nowrap}
 @media(max-width:900px){#steps{grid-template-columns:1fr;gap:8px;margin:14px 0}#steps li{display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:center;padding:10px 14px;border-radius:12px 28px 12px 12px}#steps span{grid-row:span 2;font-size:30px}#steps h3{font-size:15px}#steps p{font-size:13px;line-height:1.6}}
 .mid{max-width:560px;margin-inline:auto}
 label{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
