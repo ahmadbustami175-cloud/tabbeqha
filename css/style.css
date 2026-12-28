@@ -439,3 +439,26 @@ header .install:not([hidden])~.lang{margin-inline-start:0}
 .s-msg div>span{display:block;font-size:4.1cqw;opacity:.65}
 .s-msg.new div>span{opacity:1;font-weight:600}
 .s-msg time{font-size:3.6cqw;opacity:.6;align-self:start}
+/* خيوط الخلفية: أخف ورا الكلام بالنص */
+.threads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 65% 45% at 50% 50%,rgba(0,0,0,.3),#000 100%);mask-image:radial-gradient(ellipse 65% 45% at 50% 50%,rgba(0,0,0,.3),#000 100%)}
+.wl>.wtext{position:relative}
+/* زر الإرسال */
+.btn.send{position:relative;min-width:230px;overflow:visible;gap:12px}
+.send-t{transition:opacity .25s ease,transform .3s var(--out)}
+.send-p{width:22px;height:22px;flex:none;transition:transform .45s var(--out)}
+.send-p i{display:block;width:100%;height:100%;background:#17182E;clip-path:polygon(0 8%,100% 50%,100% 50%,0 92%,18% 57%,18% 43%);transition:clip-path .45s var(--out)}
+[dir=rtl] .send-p i{transform:scaleX(-1)}
+/* وقت الإرسال: الكلام بينطوي، وبتنطوي ورقة لطيارة بنص الزر */
+.send[data-state=sending]{cursor:progress}
+.send[data-state=sending] .send-t{opacity:0;transform:scaleY(0)}
+.send[data-state=sending] .send-p{position:absolute;left:calc(50% - 15px);top:calc(50% - 15px);width:30px;height:30px}
+.send[data-state=sending] .send-p i{animation:fold .65s var(--out) both,hover-p 1s ease-in-out .65s infinite alternate}
+@keyframes fold{from{clip-path:polygon(16% 4%,84% 4%,84% 50%,84% 96%,16% 96%,16% 50%)}55%{clip-path:polygon(0 8%,66% 8%,100% 50%,66% 92%,0 92%,16% 50%)}to{clip-path:polygon(0 8%,100% 50%,100% 50%,0 92%,18% 57%,18% 43%)}}
+@keyframes hover-p{to{translate:0 -4px}}
+/* وصلت: الطيارة بتطير */
+.send[data-state=ok] .send-p{position:absolute;left:calc(50% - 15px);top:calc(50% - 15px);width:30px;height:30px;opacity:0;animation:fly .8s cubic-bezier(.5,0,.8,.4) both}
+.send[data-state=ok] .send-t{animation:land .35s var(--out) .55s both}
+[dir=rtl] .send{--away:-1}
+@keyframes fly{0%{opacity:1;transform:none}30%{opacity:1;transform:translate(calc(var(--away,1)*-12px),4px)}100%{opacity:0;transform:translate(calc(var(--away,1)*220px),-130px) scale(.6)}}
+@keyframes land{from{opacity:0;transform:translateY(10px)}}
+.send[data-state=fail] .send-t{animation:land .3s var(--out) both}

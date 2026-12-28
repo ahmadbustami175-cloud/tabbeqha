@@ -58,17 +58,26 @@ function steps() {
 }
 $$('button[data-p]').forEach(b => b.onclick = () => go(+b.dataset.p));
 $$('[data-k]').forEach(b => b.onclick = () => pick(b.dataset.k));
+// زر الإرسال: بينطوي وقت الإرسال، وبتطير الطيارة بس لما توصل الفكرة فعلاً
+const send = (state, key) => {
+  const go = $('#go'), t = go.querySelector('.send-t');
+  go.dataset.state = state; t.dataset.t = key; t.textContent = T(key);
+};
+$('#f').oninput = () => { if ($('#go').dataset.state === 'ok' || $('#go').dataset.state === 'fail') { send('', 'f.go'); $('#msg').textContent = ''; } };
 $('#f').onsubmit = async e => {
   e.preventDefault(); const msg = $('#msg'), f = e.target;
+  if ($('#go').disabled) return;
   if (!WEB3FORMS_KEY) { msg.textContent = T('f.off'); return; }
-  $('#go').disabled = true; msg.textContent = T('f.sending');
+  $('#go').disabled = true; send('sending', 'f.go'); msg.textContent = T('f.sending');
+  const folded = new Promise(r => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700));
   try {
     const data = new FormData(f), idea = Object.fromEntries(data); data.append('access_key', WEB3FORMS_KEY);
     // الإيميل (Web3Forms) ولوحة التحكم (قاعدة البيانات): بيكفي واحد منهم يزبط
     const mail = fetch('https://api.web3forms.com/submit', { method: 'POST', body: data }).then(r => r.json()).then(j => j.success === true).catch(() => false);
     if (!(await Promise.all([mail, api('POST', 'requests', idea).then(() => true, () => false)])).includes(true)) throw 0;
-    f.reset(); msg.textContent = T('f.ok');
-  } catch (err) { msg.textContent = T('f.fail'); }
+    await folded;
+    f.reset(); send('ok', 'f.done'); msg.textContent = T('f.ok');
+  } catch (err) { await folded; send('fail', 'f.retry'); msg.textContent = T('f.fail'); }
   $('#go').disabled = false;
 };
 function start(d) {
