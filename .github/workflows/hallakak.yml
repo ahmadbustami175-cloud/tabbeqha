@@ -1,0 +1,40 @@
+# ينشر نموذج Hallakak على مشروع Cloudflare Pages مستقل. ما بيلمس مشروع tabbeqha.
+# لتحديث النموذج: بدّل الملفات بهالفرع وارفعه.
+name: نموذج Hallakak
+
+on:
+  push:
+    branches: [hallakak]
+
+permissions:
+  contents: read
+
+concurrency: hallakak
+
+env:
+  PROJECT: hallakak
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: 9045f628425c0fe6f34db5d87de67f91
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: جهّز ملفات الموقع بس
+        run: mkdir dist && cp -r index.html img fonts dist/
+      - name: اعمل المشروع إذا مش موجود
+        run: |
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT"
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api")
+          echo "project lookup: $code"
+          if [ "$code" = 404 ]; then npx --yes wrangler@4 pages project create "$PROJECT" --production-branch=main; fi
+      - name: ارفع بـ Wrangler
+        run: npx --yes wrangler@4 pages deploy dist --project-name="$PROJECT" --branch=main
+      - name: الرابط
+        run: |
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT"
+          echo "::notice::https://$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api" | jq -r .result.subdomain)"

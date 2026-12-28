@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="نموذج موقع حجز لمحل حلاقة رجالي، من تصميم طبّقها."><meta name="theme-color" content="#14231D"><title>Hallakak | احجز حلاقتك</title>
+<style>
+@font-face{font-family:Lalezar;font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC;src:url(fonts/lalezar-arabic-400-normal.woff2) format('woff2')}
+@font-face{font-family:Lalezar;font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F;src:url(fonts/lalezar-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Readex;font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC;src:url(fonts/readex-pro-arabic-400-normal.woff2) format('woff2')}
+@font-face{font-family:Readex;font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F;src:url(fonts/readex-pro-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Readex;font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC;src:url(fonts/readex-pro-arabic-600-normal.woff2) format('woff2')}
+@font-face{font-family:Readex;font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F;src:url(fonts/readex-pro-latin-600-normal.woff2) format('woff2')}
+
+:root{--ink:#14231D;--tile:#EDF0EB;--grout:#C9D1C8;--mute:#4F5F57;--red:#C92A22;--white:#fff;--eo:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}body{margin:0;background:var(--tile);color:var(--ink);font:400 16px/1.65 Readex,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}h1,h2,h3,p{margin:0}
+.d{font-family:Lalezar,Readex,sans-serif;font-weight:400;line-height:1.15}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}[hidden]{display:none!important}
+.demo{background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 20px;font-size:13.5px;position:sticky;top:0;z-index:20}
+.demo a{color:#fff}.seg{display:flex;background:#2b3d35;border-radius:8px;padding:3px}.seg button{min-height:40px;padding:0 14px;border-radius:6px}.seg [aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600}
+.top{background:var(--ink);color:#fff;padding:0 max(20px,calc(50vw - 590px)) 24px;display:grid;grid-template-columns:1fr auto;grid-template-areas:'b s' 'h f';gap:20px 24px;align-items:end}.brand{grid-area:b}.sg{grid-area:s;align-self:start}.hh{grid-area:h}.fc{grid-area:f}
+.brand{font-size:clamp(58px,10vw,136px);line-height:.8;direction:ltr;text-align:right;padding-top:.34em}.top h1{font-size:clamp(28px,3.4vw,42px)}.top p{color:#c8d3cc}
+.chairs{display:grid;grid-template-columns:repeat(3,1fr);direction:ltr;background:var(--ink)}
+.ch{position:relative;height:clamp(380px,calc(100svh - 350px),min(40.4vw,560px));overflow:hidden;color:#fff}.ph{position:absolute;inset:0;background:var(--shop) no-repeat;background-size:300% auto;transition:transform .6s var(--eo)}.ch[aria-pressed=true] .ph{transform:scale(1.07)}
+.ch:nth-child(1) .ph{background-position:0 100%}.ch:nth-child(2) .ph{background-position:50% 100%}.ch:nth-child(3) .ph{background-position:100% 100%}
+.ch:before{content:"";position:absolute;inset:0;z-index:1;background:#0c1612;opacity:0;transition:opacity .3s}.chairs.has .ch[aria-pressed=false]:before{opacity:.62}
+.tag{position:absolute;z-index:2;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);padding:9px 10px 10px;border-radius:8px;direction:rtl;text-align:center;min-width:206px;transition:background .2s}.tag b{display:block;font-size:28px}.tag small{display:block;font-size:13.5px;line-height:1.55;color:#dbe4de}
+.ch:nth-child(1) .tag{left:35%}.ch:nth-child(3) .tag{left:63%}.ch[aria-pressed=true] .tag{background:var(--red)}.ch[aria-pressed=true] .tag small{color:#fff}
+.wrap{max-width:1220px;margin:auto;padding:56px 20px 90px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px;align-items:start}
+section+section{margin-top:52px}h2{font-size:34px;margin-bottom:16px}
+.sv{display:grid;grid-template-columns:1fr 1fr;gap:14px}.s{position:relative;text-align:start;background:#fff;border-radius:6px;overflow:hidden;display:grid;grid-template-columns:128px 1fr;min-height:128px;border:2px solid transparent}
+.s img{width:100%;height:100%;object-fit:cover;display:block}.s span{padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between}.s b{font-weight:600;font-size:17px;line-height:1.45}.s i{font-style:normal;color:var(--mute);font-size:14.5px;display:flex;justify-content:space-between}.s i em{font-style:normal;color:var(--ink);font-weight:600;font-size:17px}
+.s[aria-pressed=true]{border-color:var(--red)}.s[aria-pressed=true]:after{content:"";position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/18px no-repeat}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:22px}.days button{background:#fff;border-radius:6px;padding:10px 4px;min-height:66px;font-size:14px;line-height:1.4}.days b{display:block;font-size:24px}.days [aria-pressed=true]{background:var(--ink);color:#fff}.days :disabled{background:none;color:#6c7a73;cursor:not-allowed}
+.per{font-size:14.5px;color:var(--mute);margin:14px 0 8px}.tm{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}.tm button{min-height:46px;background:#fff;border-radius:6px;font-weight:600}.tm [aria-pressed=true]{background:var(--red);color:#fff}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}input{width:100%;min-height:50px;border:2px solid #8b9a91;border-radius:6px;background:#fff;padding:0 14px}input:focus{border-color:var(--ink)}.er{color:var(--red);font-size:14px;min-height:24px;font-weight:600}
+.tk{position:sticky;top:78px;background:#fff;border-radius:6px;display:grid;grid-template-columns:22px 1fr;overflow:hidden}
+.pole{background:repeating-linear-gradient(135deg,var(--red) 0 14px,#fff 14px 28px,var(--ink) 28px 42px,#fff 42px 56px);background-size:100% 79.2px}
+.go .pole{animation:pole .8s linear 2}@keyframes pole{to{background-position:0 -79.2px}}
+.tb{padding:22px}.tb h3{font-size:28px;margin-bottom:10px}.ln{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--grout);font-size:15px}.ln span:first-child{color:var(--mute)}.ln b{font-weight:600;text-align:end}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0}.tot b{font-size:34px}
+.cta{display:block;width:100%;min-height:54px;background:var(--red);color:#fff;border-radius:6px;font-weight:600;font-size:17px;transition:transform .15s}.cta:active{transform:scale(.98)}.alt{display:block;width:100%;min-height:48px;border:2px solid var(--ink);border-radius:6px;font-weight:600;margin-top:10px;text-align:center}.lnk{min-height:44px;text-decoration:underline;color:var(--mute);width:100%;margin-top:4px}
+.bar{display:none}footer{background:var(--ink);color:#c8d3cc;padding:44px max(20px,calc(50vw - 590px)) 60px;display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;font-size:15px}footer b{color:#fff;font-weight:600}footer .d{font-size:52px;color:#fff;direction:ltr}footer a{color:#fff}
+.ow{max-width:1220px;margin:auto;padding:28px 20px 80px}.oh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:20px}.oh h1{font-size:44px}.nums{display:flex;gap:34px}.nums p{color:var(--mute);font-size:14.5px}.nums b{display:block;font-size:34px;color:var(--ink);line-height:1.1}
+.cal{background:#fff;border-radius:6px;display:grid;grid-template-columns:58px repeat(3,minmax(0,1fr));position:relative}
+.cal .hc{position:sticky;top:57px;z-index:5;background:var(--ink);color:#fff;text-align:center;padding:9px 4px 11px;font-size:22px}.cal .hc:first-child{border-radius:0 6px 0 0}.cal .hc:nth-child(4){border-radius:6px 0 0 0}
+.col{position:relative;border-inline-start:1px solid var(--grout);background:repeating-linear-gradient(#fff 0 95px,var(--grout) 95px 96px)}.hrs{position:relative}.hrs span{position:absolute;right:8px;font-size:13px;color:var(--mute);transform:translateY(-2px)}
+.free{position:absolute;inset-inline:0;height:48px;width:100%;opacity:0;font-size:13px;color:var(--mute);background:var(--tile)}.free:hover,.free:focus-visible{opacity:1}
+.bk{position:absolute;inset-inline:4px;border-radius:5px;background:#DDE5DE;text-align:start;padding:2px 9px;font-size:13.5px;line-height:1.5;overflow:hidden;border-inline-start:5px solid var(--ink)}.bk b{font-weight:600}.bk span{display:block;color:var(--mute);font-size:12.5px;white-space:nowrap}
+.bk.new{background:#F9DAD7;border-color:var(--red)}@keyframes in{from{opacity:0;transform:translateY(-16px)}}.bk.done{background:var(--ink);color:#fff}.bk.done span{color:#c8d3cc}.bk.no{opacity:.62;text-decoration:line-through}.bk.shut{background:repeating-linear-gradient(135deg,#e3e8e2 0 7px,#d3dbd2 7px 14px);border-color:#8b9a91}
+.nt{position:fixed;z-index:40;top:68px;left:50%;width:min(420px,calc(100% - 28px));background:var(--red);color:#fff;border-radius:8px;padding:14px 18px;transform:translate(-50%,-190px);visibility:hidden;transition:transform .45s var(--eo),visibility .45s}.nt.on{visibility:visible;transform:translate(-50%,0)}.nt b{display:block;font-size:22px}
+dialog{border:0;border-radius:8px;padding:24px;width:min(400px,calc(100% - 28px));color:var(--ink)}dialog::backdrop{background:#14231dbb}dialog h3{font-size:30px;margin-bottom:8px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:44px;padding-top:40px}.tk{position:static}}
+@media(max-width:640px){.demo{padding:6px 14px;font-size:12.5px}.seg button{padding:0 11px}.top{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'b s' 'f f' 'h h';gap:18px 10px;padding-bottom:18px}.brand{font-size:clamp(40px,13.2vw,76px);padding-top:.95em}.sg div{min-width:104px;padding:6px 10px 9px}.sg b{font-size:23px}.sg small{font-size:12px}.fc{font-size:14.5px}.tap,.ch .tap,.ch:nth-child(n) .tap{left:50%;top:44%}.pick{font-size:13.5px;margin-top:6px}.ch{height:clamp(330px,calc(100svh - 372px),410px)}.ph{background-size:auto 100%}.ch:nth-child(1) .ph{background-position:9.5% 0}.ch:nth-child(2) .ph{background-position:51% 0}.ch:nth-child(3) .ph{background-position:91% 0}
+.ch .tag,.ch:nth-child(1) .tag,.ch:nth-child(3) .tag{left:4px;right:4px;transform:none;min-width:0;padding:7px 5px 5px;bottom:5px}.tag b{font-size:22px}.tag small{font-size:12px;display:block;line-height:1.4}
+.sv{grid-template-columns:1fr}.s{grid-template-columns:112px 1fr;min-height:104px}.days{display:flex;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.days button{flex:0 0 68px}.tm{grid-template-columns:repeat(4,1fr)}.fm{grid-template-columns:1fr;gap:0}
+.bar{display:flex;position:fixed;z-index:15;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--grout);padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:14px;align-items:center;justify-content:space-between;font-size:14px;line-height:1.4}.bar b{display:block;font-size:24px}.bar .cta{width:auto;padding:0 26px;min-height:50px}footer{padding-bottom:120px}
+.ow{padding-inline:8px}.oh{padding-inline:8px}.cal{grid-template-columns:42px repeat(3,minmax(0,1fr))}.hrs span{right:4px;font-size:11.5px}.bk{padding:2px 5px;font-size:12px;inset-inline:2px;border-inline-start-width:4px}.bk span{font-size:11px}}
+/* يافطة المحل */
+.sg{position:relative;padding-top:34px;transform-origin:50% 0}.sg:before{content:"";position:absolute;top:0;left:50%;width:78px;height:36px;margin-left:-39px;background:linear-gradient(to top left,transparent 48%,#93a59b 48% 52%,transparent 52%) 0 0/50% 100% no-repeat,linear-gradient(to top right,transparent 48%,#93a59b 48% 52%,transparent 52%) 100% 0/50% 100% no-repeat}
+.sg div{background:#fff;color:var(--ink);border-radius:6px;padding:7px 16px 10px;text-align:center;min-width:128px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4.5px var(--ink)}.sg b{display:block;font-size:27px}.sg small{display:block;font-size:13px;line-height:1.5}.sg.op div{background:var(--red);color:#fff;box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 4.5px #fff}
+.fc{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:15px;color:#dbe4de}.fc li{display:flex;gap:9px;align-items:center}.fc svg{flex:none;width:19px;height:19px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pick{display:block;margin-top:8px;border-radius:5px;background:#fff;color:var(--ink);font-weight:600;font-size:14.5px;padding:6px 8px}.ch[aria-pressed=true] .pick{background:var(--ink);color:#fff}
+.tap{position:absolute;z-index:2;left:50%;top:58%;width:54px;height:54px;margin:-27px;border-radius:50%;border:3px solid #fff;opacity:0;pointer-events:none}.ch:nth-child(1) .tap{left:35%}.ch:nth-child(3) .tap{left:63%}
+.chairs:not(.has) .tap{animation:tap 3.6s var(--eo) 2.2s 4 backwards}.chairs:not(.has) .ch:nth-child(2) .tap{animation-delay:3.4s}.chairs:not(.has) .ch:nth-child(1) .tap{animation-delay:4.6s}
+@keyframes tap{0%{opacity:0;transform:scale(1.5)}10%{opacity:1;transform:scale(.8)}16%{opacity:1;transform:scale(.72)}32%,100%{opacity:0;transform:scale(1.75)}}
+.intro .sg{animation:swing 1.9s ease-in-out .2s backwards}@keyframes swing{0%{transform:rotate(9deg)}25%{transform:rotate(-6deg)}50%{transform:rotate(3.5deg)}75%{transform:rotate(-1.6deg)}100%{transform:none}}
+/* الحركات */
+.cta,.alt,.s,.tm button,.days button,.seg button{transition:transform .14s var(--eo),background-color .18s,color .18s,border-color .18s}.cta:active,.alt:active,.s:active,.tm button:active,.days button:active{transform:scale(.97)}
+.intro .ch:before{animation:lamp .75s linear .15s backwards}.intro .ch:nth-child(2):before{animation-delay:.45s}.intro .ch:nth-child(3):before{animation-delay:.75s}
+@keyframes lamp{0%,30%{opacity:.93}36%{opacity:.25}46%{opacity:.88}58%{opacity:.1}66%{opacity:.5}100%{opacity:0}}
+.intro .tag b,.intro .tag small,.intro .tag .pick{animation:up .4s var(--eo) .75s backwards}.intro .ch:nth-child(2) .tag *{animation-delay:1.05s}.intro .ch:nth-child(3) .tag *{animation-delay:1.35s}
+@keyframes up{from{opacity:0;transform:translateY(9px)}}
+.s[aria-pressed=true]:after{animation:pop .32s cubic-bezier(.3,1.5,.5,1)}@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.tm.fr button{animation:up .26s var(--eo) backwards;animation-delay:calc(var(--i)*22ms)}
+@supports (animation-timeline:view()){.s img{animation:cutin linear both;animation-timeline:view();animation-range:entry 10% cover 34%}@keyframes cutin{from{clip-path:inset(0 0 0 100%);transform:scale(1.22)}to{clip-path:inset(0);transform:none}}}
+.pole{position:relative}.pole:before{content:"";position:absolute;inset:0;background:var(--grout);transform-origin:bottom;transform:scaleY(calc(1 - var(--st,0)/4));transition:transform .55s var(--eo)}
+.pb{position:absolute;top:-8px;left:0;right:0;height:8px;overflow:hidden;background:var(--grout)}.pb i{position:absolute;inset:0 -80px 0 0;background:repeating-linear-gradient(135deg,var(--red) 0 10px,#fff 10px 20px,var(--ink) 20px 30px,#fff 30px 40px);background-size:56.57px 100%}.pb:after{content:"";position:absolute;inset:0;background:var(--grout);transform-origin:left;transform:scaleX(calc(1 - var(--st,0)/4));transition:transform .55s var(--eo)}
+.pb.mv i{animation:slide .55s linear 1}@keyframes slide{from{transform:translateX(-56.57px)}}
+.cut{position:relative;height:26px;margin:2px 0 12px}.cut:before{content:"";position:absolute;inset:12px -22px auto;border-top:2px dashed #8b9a91}.cut svg{position:absolute;top:0;left:-14px;width:28px;height:26px}
+.go .cut svg{animation:snip .85s cubic-bezier(.65,0,.35,1) backwards}@keyframes snip{from{left:calc(100% - 14px)}}.go .cut .b1{animation:b1 .17s linear 5 alternate}.go .cut .b2{animation:b2 .17s linear 5 alternate}.cut g{transform-origin:15px 13px}@keyframes b1{to{transform:rotate(-20deg)}}@keyframes b2{to{transform:rotate(20deg)}}
+.go .stub{animation:stub .6s var(--eo) .8s}@keyframes stub{35%{transform:translateY(-9px) rotate(-1.6deg)}}.go .af{animation:up .35s var(--eo) .95s backwards}
+.bk.new{animation:in .5s var(--eo) .35s backwards}
+@media(max-width:640px){.bar{transition:transform .4s var(--eo)}.bar.off{transform:translateY(calc(100% + 10px))}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="demo"><span>نموذج من تصميم <a href="https://tabbeqha.pages.dev" target="_blank" rel="noopener">طبّقها</a></span><div class="seg" role="group" aria-label="الشاشة"><button type="button" id="vc" aria-pressed="true">الزبون</button><button type="button" id="vo" aria-pressed="false">صاحب المحل</button></div></div>
+<div id="cust"><header class="top"><div class="brand d">Hallakak</div><div class="sg" id="sg"><div><b class="d"></b><small></small></div></div><div class="hh"><h1 class="d">مين بيحلقلك؟</h1><p>اكبس على كرسي حلاقك بالصورة.</p></div>
+<ul class="fc"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span id="f1"></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg><span>الأسعار من 3 د.أ، والدفع بالمحل</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>عمّان، وفي مواقف قدام المحل</span></li></ul></header>
+<div class="chairs" id="chairs" role="group" aria-label="اختار الحلاق"></div>
+<div class="wrap"><main><section id="s1"><h2 class="d">شو بدك تعمل؟</h2><div class="sv" id="sv"></div></section>
+<section id="s2"><h2 class="d">إيمتى؟</h2><div class="days" id="days"></div><div id="tm" aria-live="polite"></div></section>
+<section id="s3"><h2 class="d">لمين الحجز؟</h2><div class="fm"><div><label for="nm">اسمك</label><input id="nm" autocomplete="name" maxlength="30" aria-describedby="e1"><p class="er" id="e1" aria-live="polite"></p></div><div><label for="tl">رقم موبايلك</label><input id="tl" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" dir="ltr" style="text-align:right" aria-describedby="e2"><p class="er" id="e2" aria-live="polite"></p></div></div></section></main>
+<aside class="tk" id="tk"><div class="pole"></div><div class="tb" id="tb" aria-live="polite"></div></aside></div>
+<div class="bar off" id="bar"><div class="pb" id="pb"><i></i></div><div id="bi" style="display:contents"></div></div>
+<footer><div><div class="d">Hallakak</div><p>محل حلاقة تخيّلي، صمّمته <a href="https://tabbeqha.pages.dev" target="_blank" rel="noopener">طبّقها</a> عشان تجرّب.</p></div><p><b>الدوام</b><br>كل يوم 10:00 لـ 10:00 المسا<br>الجمعة من 2:00</p><p><b>عن الحجز</b><br>الحجز هون تجربة، وبيتخزن على جهازك بس.<br>الأسماء والأسعار أمثلة.</p></footer></div>
+<div id="own" class="ow" hidden></div>
+<div class="nt" id="nt" role="alert"></div><dialog id="dg" aria-labelledby="dgt"></dialog>
+<script>
+addEventListener('DOMContentLoaded',function(){
+var IMG=window.HK_IMG||{},$=function(i){return document.getElementById(i)},KEY='hallakak.v1';
+document.documentElement.style.setProperty('--shop','url('+IMG.shop+')');
+var B=[{n:'أبو سليم',x:'أستاذ اللحية'},{n:'يزن',x:'ملك التدريج'},{n:'رامي',x:'قص كلاسيك'}];
+var S=[{k:'scissor',n:'قص بالمقص',m:30,p:6,g:'h'},{k:'fade',n:'تدريج بالماكينة',m:30,p:5,g:'h'},{k:'beard',n:'ترتيب لحية',m:15,p:3,g:'f'},{k:'razor',n:'حلاقة موس وفوطة سخنة',m:30,p:4,g:'f'}];
+var DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],NM=['خالد','عمر','محمود','طارق','ليث','حسام','بلال','زيد','فارس','أنس','سامر','نادر'];
+var st={b:[],s:{}};try{st=JSON.parse(localStorage.getItem(KEY))||st}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function day(i){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return d}
+function id(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+var DAYS=[0,1,2,3,4,5,6].map(function(i){var d=day(i);return{d:d,id:id(d),n:i===0?'اليوم':i===1?'بكرا':DN[d.getDay()],o:d.getDay()===5?840:600}}),END=1320;
+function T(m){var h=Math.floor(m/60),x=h%12||12;return x+':'+('0'+m%60).slice(-2)}
+function now(){var n=new Date();return n.getHours()*60+n.getMinutes()}
+function rnd(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return function(){h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+var memo={};function seed(D){if(memo[D.id])return memo[D.id];var out=[];B.forEach(function(_,c){var r=rnd(D.id+c),t=D.o+(r()<.5?0:30);while(t<END-45){if(r()<.5){var a=S[r()<.5?0:1],two=r()<.35,q=two?[a.k,'beard']:[a.k],m=two?45:30;out.push({id:D.id+'-'+c+'-'+t,day:D.id,c:c,t:t,m:m,p:a.p+(two?3:0),q:q,n:NM[Math.floor(r()*NM.length)],seed:1});t+=two?60:30}else t+=30+(r()<.3?30:0)}});return memo[D.id]=out}
+function all(D){return seed(D).concat(st.b.filter(function(b){return b.day===D.id}))}
+function live(b){var s=st.s[b.id];return s!=='x'&&s!=='no'}
+function free(D,c,m){var bs=all(D).filter(function(b){return b.c===c&&live(b)}),o=[],n=D===DAYS[0]?now()+10:0;for(var t=D.o;t+m<=END;t+=30)if(t>=n&&!bs.some(function(b){return t<b.t+b.m&&b.t<t+m}))o.push(t);return o}
+var P={c:null,q:[],d:null,t:null},mine=null;
+function dur(){return P.q.reduce(function(a,k){return a+sv(k).m},0)}function sv(k){return S.filter(function(s){return s.k===k})[0]}
+function sum(q){return q.reduce(function(a,k){return a+sv(k).p},0)}function names(q){return q.map(function(k){return sv(k).n}).join(' + ')}
+function next(c){for(var i=0;i<7;i++){var f=free(DAYS[i],c,dur()||30);if(f.length)return DAYS[i].n+' '+T(f[0])}return 'مليان هالأسبوع'}
+function chairs(){var h=$('chairs');h.className='chairs'+(P.c===null?'':' has');if(!h.children.length)h.innerHTML=B.map(function(b,i){return '<button type="button" class="ch" data-c="'+i+'"><i class="ph"></i><i class="tap"></i><span class="tag"><b class="d">'+b.n+'</b><small>'+b.x+'</small><small class="nx"></small><span class="pick"></span></span></button>'}).join('');[].forEach.call(h.children,function(e,i){e.setAttribute('aria-pressed',P.c===i);e.querySelector('.nx').textContent=(innerWidth<641?'':'أقرب دور: ')+next(i);e.querySelector('.pick').textContent=P.c===i?'اخترته':'احجز عنده'})}
+function sign(){var D=DAYS[0],n=now(),op=n>=D.o&&n<END,g=$('sg'),h=n<D.o?D:DAYS[1];g.className='sg'+(op?' op':'');g.querySelector('b').textContent=op?'مفتوح':'مسكّر';g.querySelector('small').textContent=op?'لحد '+T(END)+' المسا':'بيفتح '+(h===D?'':'بكرا ')+T(h.o);
+ var fr=B.filter(function(_,c){return !all(D).some(function(b){return b.c===c&&live(b)&&n>=b.t&&n<b.t+b.m})}).length;$('f1').textContent=!op?'المحل مسكّر، بس فيك تحجز هلأ':fr===0?'كل الكراسي مشغولة هلأ':fr===1?'كرسي واحد فاضي هلأ':fr===2?'كرسيين فاضيين هلأ':'كل الكراسي فاضية هلأ'}
+setInterval(function(){sign();if(!mine)chairs()},60000);
+function serv(){var h=$('sv');if(!h.children.length)h.innerHTML=S.map(function(s){return '<button type="button" class="s" data-s="'+s.k+'"><img src="'+IMG[s.k]+'" alt="" width="720" height="560"><span><b>'+s.n+'</b><i>'+s.m+' دقيقة <em>'+s.p+' د.أ</em></i></span></button>'}).join('');[].forEach.call(h.children,function(e){e.setAttribute('aria-pressed',P.q.indexOf(e.dataset.s)>-1)})}
+var calm=matchMedia('(prefers-reduced-motion: reduce)'),old=0,oldK='',oldS=-1;
+function buzz(v){try{if(!calm.matches&&navigator.vibrate)navigator.vibrate(v)}catch(e){}}
+function count(to){var from=old;old=to;var E=document.querySelectorAll('.pv');if(from===to||calm.matches)return;var t0=performance.now();(function f(n){var k=Math.min(1,(n-t0)/320),e=1-Math.pow(1-k,3);[].forEach.call(E,function(x){x.textContent=Math.round(from+(to-from)*e)});if(k<1)requestAnimationFrame(f)})(t0)}
+function steps(){var n=mine?4:(P.c!==null)+(P.q.length>0)+(P.t!==null);document.body.style.setProperty('--st',n);$('bar').classList.toggle('off',!n);if(n!==oldS&&oldS>-1){var p=$('pb');p.classList.remove('mv');void p.offsetWidth;p.classList.add('mv')}oldS=n}
+function when(){if(P.d===null)P.d=DAYS.filter(function(D){return B.some(function(_,c){return(P.c===null||P.c===c)&&free(D,c,dur()||30).length})})[0]||DAYS[1];
+ $('days').innerHTML=DAYS.map(function(D,i){var any=B.some(function(_,c){return(P.c===null||P.c===c)&&free(D,c,dur()||30).length});return '<button type="button" data-d="'+i+'" aria-pressed="'+(D===P.d)+'"'+(any?'':' disabled')+'>'+D.n+'<b class="d">'+D.d.getDate()+'</b></button>'}).join('');
+ if(P.c===null){$('tm').innerHTML='<p class="per">اختار حلاقك من الصورة فوق عشان تشوف أوقاته.</p>';return}
+ var K=P.d.id+P.c,fr=K!==oldK,ix=0;oldK=K;var f=free(P.d,P.c,dur()||30);if(P.t!==null&&f.indexOf(P.t)<0)P.t=null;
+ $('tm').innerHTML=[['قبل العصر',0,900],['العصر',900,1080],['المسا',1080,1441]].map(function(g){var x=f.filter(function(t){return t>=g[1]&&t<g[2]});return x.length?'<p class="per">'+g[0]+'</p><div class="tm'+(fr?' fr':'')+'">'+x.map(function(t){return '<button type="button" style="--i:'+Math.min(ix++,14)+'" data-t="'+t+'" aria-pressed="'+(t===P.t)+'">'+T(t)+'</button>'}).join('')+'</div>':''}).join('')||'<p class="per">ما ضل وقت بهاليوم، جرّب يوم ثاني.</p>'}
+function ln(a,b){return '<div class="ln"><span>'+a+'</span><b>'+b+'</b></div>'}
+function dn(i){return DAYS.filter(function(D){return D.id===i})[0]}
+function ticket(){if(mine){var b=mine,x=st.s[b.id]==='x',D=dn(b.day);$('tb').innerHTML='<div class="stub"><h3 class="d">'+(x?'الحجز ملغي':'نعيماً سلف، '+esc(b.n)+'!')+'</h3>'+ln('الحلاق',B[b.c].n)+ln('الموعد',D.n+' '+D.d.getDate()+'، '+T(b.t))+ln('الخدمة',names(b.q))+'<div class="tot"><span>بتدفع بالمحل</span><b class="d">'+b.p+' د.أ</b></div></div><div class="cut" aria-hidden="true"><svg viewBox="0 0 30 26" fill="none" stroke="#14231D" stroke-width="2.4" stroke-linecap="round"><g class="b1"><path d="M2 6 L22 19"/><circle cx="25" cy="21" r="3.2"/></g><g class="b2"><path d="M2 20 L22 7"/><circle cx="25" cy="5" r="3.2"/></g></svg></div><div class="af">'+(x?'':'<button type="button" class="cta" data-a="see">شوف كيف وصل لصاحب المحل</button><button type="button" class="alt" data-a="ics">ضيفه على تقويمك</button>')+'<button type="button" class="lnk" data-a="new">احجز موعد ثاني</button>'+(x?'':'<button type="button" class="lnk" data-a="cancel" style="margin:0">ألغي الحجز</button>')+'</div>';$('bi').innerHTML='<span>'+(x?'الحجز ملغي':'محجوز')+'<b class="d">'+D.n+' '+T(b.t)+'</b></span><button type="button" class="cta" data-a="'+(x?'new':'see')+'">'+(x?'احجز من جديد':'شاشة المحل')+'</button>';return}
+ var p=sum(P.q);$('tb').innerHTML='<h3 class="d">حجزك</h3>'+ln('الحلاق',P.c===null?'لسا ما اخترت':B[P.c].n)+ln('الخدمة',P.q.length?names(P.q):'لسا ما اخترت')+ln('الموعد',P.t===null?'لسا ما اخترت':P.d.n+' '+T(P.t))+ln('المدة',P.q.length?dur()+' دقيقة':'-')+'<div class="tot"><span>المجموع</span><b class="d"><span class="pv">'+p+'</span> د.أ</b></div><button type="button" class="cta" data-a="ok">'+todo()+'</button>';
+ $('bi').innerHTML='<span>'+(P.q.length?dur()+' دقيقة':'حجزك')+'<b class="d"><span class="pv">'+p+'</span> د.أ</b></span><button type="button" class="cta" data-a="ok">'+todo()+'</button>'}
+function todo(){return P.c===null?'اختار حلاقك':!P.q.length?'اختار الخدمة':P.t===null?'اختار الوقت':'ثبّت الحجز'}
+function draw(){sign();chairs();serv();when();ticket();steps();if(mine)old=0;else count(sum(P.q))}
+function re(sel){var e=document.querySelector(sel);e&&e.focus({preventScroll:true})}
+function to(e){e.scrollIntoView({block:'start'})}
+$('chairs').onclick=function(e){var b=e.target.closest('[data-c]');if(!b)return;if(mine)mine=null;P.c=+b.dataset.c;buzz(8);draw();re('[data-c="'+P.c+'"]')};
+$('sv').onclick=function(e){var b=e.target.closest('[data-s]');if(!b)return;var k=b.dataset.s,i=P.q.indexOf(k);mine=null;buzz(8);if(i>-1)P.q.splice(i,1);else{P.q=P.q.filter(function(q){return sv(q).g!==sv(k).g});P.q.push(k);P.q.sort(function(a,b){return S.indexOf(sv(a))-S.indexOf(sv(b))})}draw();re('[data-s="'+k+'"]')};
+$('s2').onclick=function(e){var b=e.target.closest('button');if(!b)return;mine=null;if(b.dataset.d){P.d=DAYS[b.dataset.d];P.t=null}else P.t=+b.dataset.t;buzz(8);draw();re(b.dataset.d?'[data-d="'+b.dataset.d+'"]':'[data-t="'+P.t+'"]')};
+function act(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
+ if(a==='ok'){if(P.c===null)return to($('chairs'));if(!P.q.length)return to($('s1'));if(P.t===null)return to($('s2'));
+  var n=$('nm').value.trim(),t=$('tl').value.replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[^\d+]/g,'');$('e1').textContent=n?'':'اكتب اسمك';$('e2').textContent=t.length>=8?'':'اكتب رقم صحيح، 8 أرقام على الأقل';
+  if(!n||t.length<8){to($('s3'));(n?$('tl'):$('nm')).focus({preventScroll:true});return}
+  if(free(P.d,P.c,dur()).indexOf(P.t)<0){P.t=null;draw();return to($('s2'))}
+  mine={id:'u'+Date.now(),day:P.d.id,c:P.c,t:P.t,m:dur(),p:sum(P.q),q:P.q.slice(),n:n,tel:t,isNew:1};st.b.push(mine);save();P={c:null,q:[],d:null,t:null};draw();$('tk').classList.remove('go');void $('tk').offsetWidth;$('tk').classList.add('go');buzz([12,70,12,70,24]);setTimeout(function(){$('tk').classList.remove('go')},2600);$('tk').scrollIntoView({block:'center'})}
+ if(a==='see'){var D=dn(mine.day);oD=D;view(1,mine)}
+ if(a==='new'){mine=null;draw();to($('chairs'))}
+ if(a==='cancel'){st.s[mine.id]='x';save();draw()}
+ if(a==='ics'){var D2=dn(mine.day),z=function(m){return D2.id.replace(/-/g,'')+'T'+('0'+Math.floor(m/60)).slice(-2)+('0'+m%60).slice(-2)+'00'},l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Hallakak//AR\r\nBEGIN:VEVENT\r\nUID:'+mine.id+'@hallakak\r\nDTSTAMP:'+z(mine.t)+'\r\nDTSTART:'+z(mine.t)+'\r\nDTEND:'+z(mine.t+mine.m)+'\r\nSUMMARY:حلاقة عند '+B[mine.c].n+'\r\nEND:VEVENT\r\nEND:VCALENDAR'],{type:'text/calendar'}));l.download='hallakak.ics';l.click()}}
+$('tb').onclick=act;$('bar').onclick=act;['nm','tl'].forEach(function(i,n){$(i).oninput=function(){$('e'+(n+1)).textContent=''}});
+var oD=DAYS[0],nT;if(now()>END-60)oD=DAYS[1];
+function owner(hi){var L=all(oD).filter(function(b){return st.s[b.id]!=='x'}),R=L.filter(function(b){return !b.shut&&live(b)}),H=96,y=function(m){return(m-600)/60*H};
+ $('own').innerHTML='<div class="oh"><h1 class="d">'+(oD===DAYS[0]||oD===DAYS[1]?'دور ':'')+oD.n+'</h1><div class="nums"><p><b class="d">'+R.length+'</b>حجز</p><p><b class="d">'+R.reduce(function(a,b){return a+b.p},0)+' د.أ</b>المتوقع</p></div></div><div class="days">'+DAYS.map(function(D,i){return '<button type="button" data-od="'+i+'" aria-pressed="'+(D===oD)+'">'+D.n+'<b class="d">'+D.d.getDate()+'</b></button>'}).join('')+'</div><div class="cal"><div class="hc d"></div>'+B.map(function(b){return '<div class="hc d">'+b.n+'</div>'}).join('')+'<div class="hrs" style="height:'+12*H+'px">'+[10,11,12,13,14,15,16,17,18,19,20,21].map(function(h){return '<span style="top:'+y(h*60)+'px">'+T(h*60)+'</span>'}).join('')+'</div>'+B.map(function(_,c){var fs='';if(oD.o>600)fs='<div class="bk shut" style="top:0;height:'+y(oD.o)+'px">مسكّر لـ '+T(oD.o)+'</div>';for(var t=oD.o;t<END;t+=30)if(!L.some(function(b){return b.c===c&&live(b)&&t<b.t+b.m&&b.t<t+30}))fs+='<button type="button" class="free" data-f="'+c+','+t+'" style="top:'+y(t)+'px">سكّر '+T(t)+'</button>';
+  return '<div class="col">'+fs+L.filter(function(b){return b.c===c}).map(function(b){var s=st.s[b.id];return '<button type="button" class="bk'+(b.shut?' shut':'')+(b.isNew&&!s?' new':'')+(s==='ok'?' done':'')+(s==='no'?' no':'')+'" data-b="'+b.id+'" style="top:'+(y(b.t)+1)+'px;height:'+(b.m/60*H-3)+'px"><b>'+(b.shut?'مسكّر':esc(b.n))+'</b><span>'+(b.shut?T(b.t):T(b.t)+' '+names(b.q))+'</span></button>'}).join('')+'</div>'}).join('')+'</div>';
+ if(hi){var e=$('own').querySelector('[data-b="'+hi.id+'"]');if(e)e.scrollIntoView({block:'center'})}}
+function view(o,hi){$('cust').hidden=!!o;$('own').hidden=!o;$('vc').setAttribute('aria-pressed',!o);$('vo').setAttribute('aria-pressed',!!o);clearTimeout(nT);$('nt').classList.remove('on');scrollTo(0,0);if(o){owner(hi);if(hi){setTimeout(function(){$('nt').innerHTML='<b class="d">وصلك حجز جديد</b>'+esc(hi.n)+' عند '+B[hi.c].n+'، '+dn(hi.day).n+' '+T(hi.t);$('nt').classList.add('on')},400);nT=setTimeout(function(){$('nt').classList.remove('on')},5000)}}else draw()}
+$('vc').onclick=function(){view(0)};$('vo').onclick=function(){view(1)};
+$('own').onclick=function(e){var b=e.target.closest('button');if(!b)return;var x=b.dataset;
+ if(x.od){oD=DAYS[x.od];owner();re('[data-od="'+x.od+'"]')}
+ if(x.f){var f=x.f.split(',');st.b.push({id:'s'+Date.now(),day:oD.id,c:+f[0],t:+f[1],m:30,p:0,q:[],n:'',shut:1});save();owner()}
+ if(x.b){var k=all(oD).filter(function(b){return b.id===x.b})[0],g=$('dg');if(k.shut){st.b=st.b.filter(function(b){return b!==k});save();owner();return}
+  g.innerHTML='<h3 class="d" id="dgt">'+esc(k.n)+'</h3>'+ln('الموعد',oD.n+' '+T(k.t))+ln('الخدمة',names(k.q))+ln('الحلاق',B[k.c].n)+(k.tel?ln('الموبايل','<bdi dir="ltr">'+esc(k.tel)+'</bdi>'):'')+ln('السعر',k.p+' د.أ')+'<div style="height:16px"></div><button type="button" class="cta" value="ok">وصل</button><button type="button" class="alt" value="no">ما إجا</button><button type="button" class="alt" value="x">ألغي الحجز</button><button type="button" class="lnk" value="">رجوع</button>';
+  g.onclick=function(v){if(v.target===g)return g.close();if(v.target.tagName!=='BUTTON')return;if(v.target.value){st.s[k.id]=v.target.value;save()}g.close();owner()};g.showModal()}};
+mine=st.b.filter(function(b){var D=dn(b.day);return !b.shut&&D&&st.s[b.id]!=='x'&&(D!==DAYS[0]||b.t>now())}).pop()||null;
+var seen=0;try{seen=sessionStorage.getItem('hk');sessionStorage.setItem('hk',1)}catch(e){}
+if(!seen){document.body.classList.add('intro');setTimeout(function(){document.body.classList.remove('intro')},2100)}
+draw();
+});
+</script>
+<!-- من هون وتحت: صور وخطوط -->
+<script>window.HK_IMG={"shop": "img/shop.webp", "scissor": "img/scissor.webp", "fade": "img/fade.webp", "beard": "img/beard.webp", "razor": "img/razor.webp"}</script></body></html>
