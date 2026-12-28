@@ -115,7 +115,9 @@ const STRINGS = {
   'd.i.clean': ['تنظيف بيت', 'Home cleaning'],
   'd.i.photo': ['جلسة تصوير', 'Photo session'],
   'tr.msg.other': ['بدي موقع أو تطبيق لشغلي.', 'I want a website or app for my business.'],
-  'c.shop': ['محل: البضاعة والطلب', 'Shop: products and orders'], 'c.food': ['مطعم: المنيو والطلبات', 'Restaurant: menu and orders'], 'c.gym': ['نادي: الاشتراكات والمواعيد', 'Gym: memberships and times'],
+  'c.more': ['وأي خدمة تانية', 'And any other service'],
+  'w.phone': ['جرّب تطبيق {x}', 'Try the {x} app'],
+  'c.shop': ['محل: البضاعة والطلب', 'Shop: products and orders'], 'c.food': ['مطعم: المنيو والطلبات', 'Restaurant: menu and orders'],
   'c.table': ['اطلب من الطاولة', 'Order from the table'], 'c.burger': ['برجر', 'Burger'], 'c.pizza': ['بيتزا', 'Pizza'], 'c.juice': ['عصير', 'Juice'],
   'c.yourgym': ['ناديك', 'Your gym'], 'c.active': ['اشتراكك فعّال', 'Membership active'], 'c.weights': ['حديد', 'Weights'], 'c.fitness': ['لياقة', 'Fitness'], 'c.swim': ['سباحة', 'Swimming']
 };
