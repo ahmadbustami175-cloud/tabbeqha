@@ -1,12 +1,13 @@
 const WEB3FORMS_KEY = '24395747-c68e-4de4-bf29-59473482f8bb';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-// آخر قيمة (--field) إطار خانات الكتابة: تباينه مع الخلفية أعلى من 3:1
-const THEMES = { light: ['#fff','#17182E','#F3F4F7','#dfe0e8','#C9F25B','#17182E','#80839A'], dark: ['#0B0B0D','#F5F5F2','#18181C','#303036','#C9F25B','#111111','#6E6E7A'] };
+// --field: إطار خانات الكتابة: تباينه مع الخلفية أعلى من 3:1
+// آخر قيمتين: خلفية الكروت (--cd) والكلام الخفيف (--mu) بالصفحة الرئيسية
+const THEMES = { light: ['#fff','#17182E','#F3F4F7','#dfe0e8','#C9F25B','#17182E','#80839A','#fff','#5b5d74'], dark: ['#0B0B0D','#F5F5F2','#18181C','#303036','#C9F25B','#111111','#6E6E7A','#141417','#b0b0ba'] };
 const media = matchMedia('(prefers-color-scheme: dark)');
 let saved = null; try { saved = localStorage.getItem('mode'); } catch (e) {}
 function paint() {
   const m = saved || (media.matches ? 'dark' : 'light'), r = document.documentElement.style;
-  ['--bg','--fg','--soft','--line','--ac','--on','--field'].forEach((k, j) => r.setProperty(k, THEMES[m][j]));
+  ['--bg','--fg','--soft','--line','--ac','--on','--field','--cd','--mu'].forEach((k, j) => r.setProperty(k, THEMES[m][j]));
   r.colorScheme = m;
   $('#mode').setAttribute('aria-checked', m === 'dark');
   return m;

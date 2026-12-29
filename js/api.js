@@ -8,3 +8,11 @@ window.api = async (method, path, body) => {
   if (!res.ok) throw Object.assign(new Error('api'), { status: res.status });
   return res.json();
 };
+// ملف خاص: السيرفر بيعطيه لصاحب الموقع أو لصاحب الفكرة بس، فلازم ينبعت معه التوكن
+window.saveFile = async ({ id, name }) => {
+  const res = await fetch('/api/files/' + id, { headers: { authorization: 'Bearer ' + (await window.getToken?.() || '') }, signal: AbortSignal.timeout(60000) });
+  if (!res.ok) throw Object.assign(new Error('file'), { status: res.status });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(await res.blob()), download: name.split('/').pop() });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+};

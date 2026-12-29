@@ -20,7 +20,7 @@ button.main,button[aria-pressed=true],.act{background:var(--ac);border-color:var
 #list .text{white-space:pre-wrap}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .row .del{margin-inline-start:auto}
-.back{color:inherit;margin-inline-start:auto}
+.back{color:inherit;margin-inline-start:auto;display:inline-flex;align-items:center;min-height:44px}
 label{display:grid;gap:4px;font-size:13px}
 input{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;min-height:44px;padding:0 12px;width:100%}
 .app{display:grid;gap:8px;border-top:2px solid var(--line);padding-top:10px}
@@ -29,3 +29,6 @@ input{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--lin
 .calc{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}
 .calc:empty{display:none}
 .calc dt{font-weight:800}
+/* ألوان الفكرة: دائرتين جنب الاسم */
+.sw{display:inline-block;width:18px;height:18px;margin-inline-end:4px;vertical-align:-4px;border-radius:50%;border:1.5px solid var(--line);box-shadow:0 0 0 1px var(--fg)}
+.files button{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

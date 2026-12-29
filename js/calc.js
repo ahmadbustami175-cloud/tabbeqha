@@ -46,14 +46,9 @@ const DEPOSIT = 0.3;
     }
     formPrice();
   }
-  function open(budget) {
-    box.hidden = box.disabled = false;
-    fk.selectedIndex = WORK.indexOf(pick.work); fw.selectedIndex = NEED.indexOf(pick.need);
-    el('fbud').hidden = el('fb').disabled = !budget;
-    if (!budget) el('fb').value = '';
-    formPrice(); go(4);
-    if (budget) el('fb').focus({ preventScroll: true });
-  }
+  // الرئيسية بتاخذ السعر والاختيارات من هون
+  window.ideaPrice = need => PRICES[need] ? { name: T('calc.w.' + need), from: fill('calc.from', PRICES[need]), mail: 'من ' + money(PRICES[need], 'ar') + ' (العربون ' + money(deposit(need), 'ar') + ')' } : null;
+  window.choices = () => ({ ...pick });
   // بينضاف على الطلب وقت الإرسال (الإيميل ولوحة التحكم)
   window.calcExtra = data => {
     if (box.disabled) return '';
@@ -67,8 +62,8 @@ const DEPOSIT = 0.3;
   document.querySelectorAll('[data-cn]').forEach(b => b.onclick = () => { pick.need = b.dataset.cn; result(true); });
   // اختار نوع بقسم "جرّب": بيكون مختار هون
   document.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => { pick.work = b.dataset.k; result(false); }));
-  el('cgo').onclick = () => open(false);
-  el('clow').onclick = () => open(true);
+  el('cgo').onclick = () => window.openIdea(pick);
+  el('clow').onclick = () => window.openIdea({ ...pick, budget: true });
   fw.onchange = formPrice;
   el('f').addEventListener('reset', () => { box.hidden = box.disabled = true; });
   addEventListener('langchange', () => { options(); result(false); });

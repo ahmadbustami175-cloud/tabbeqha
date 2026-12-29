@@ -44,8 +44,8 @@ try {
     $('msg').textContent = rows.length ? '' : 'ما في طلبات هون.';
     $('list').replaceChildren(...rows.map(r => {
       const li = el('li'), actions = el('div', '', 'row');
-      const link = contactLink(r.contact);
-      if (link) {
+      // طريقة الرد: واتساب اللي انضاف بعد الإرسال أول، وبعده اللي بالفكرة نفسها
+      for (const link of [r.whatsapp, r.contact].map(v => v && contactLink(v)).filter(Boolean)) {
         const go = el('a', link[0], 'act');
         go.href = link[1]; go.target = '_blank'; go.rel = 'noopener';
         actions.append(go);
@@ -80,15 +80,33 @@ try {
       const calc = [['شغله', r.work], ['شو بده', r.need], ['السعر', r.price], ['ميزانيته', r.budget]].filter(x => x[1]);
       const picked = el('dl', '', 'calc');
       for (const [k, v] of calc) picked.append(el('dt', k), el('dd', v));
+      const color = LOOKS.colors[r.colors], vibe = LOOKS.vibes[r.vibe];
+      if (color) {
+        const dd = el('dd');
+        for (const c of [color.bg, color.ac].filter(Boolean)) { const dot = el('i', '', 'sw'); dot.style.background = c; dd.append(dot); }
+        dd.append(color.name[0]); picked.append(el('dt', 'الألوان'), dd);
+      }
+      if (vibe) picked.append(el('dt', 'الطابع'), el('dd', vibe.name[0]));
+      if (r.whatsapp) picked.append(el('dt', 'واتساب'), Object.assign(el('dd', r.whatsapp), { dir: 'ltr', style: 'text-align:right' }));
+      // الملفات الخاصة: بتنزل بالتوكن تبعك
+      const files = el('div', '', 'row files');
+      files.append(...(r.files || []).map(f => {
+        const size = f.size < 1048576 ? Math.max(1, Math.round(f.size / 1024)) + 'KB' : (f.size / 1048576).toFixed(1) + 'MB';
+        const b = Object.assign(el('button'), { type: 'button', title: f.name });
+        b.append(el('bdi', f.name.split('/').pop()), ' ', el('bdi', size));
+        b.onclick = () => { b.disabled = true; saveFile(f).catch(() => { $('msg').textContent = 'ما انفتح الملف ' + f.name + '. جرّب كمان.'; }).finally(() => { b.disabled = false; }); };
+        return b;
+      }));
+      files.hidden = !files.children.length;
       const del = el('button', 'حذف', 'del');
       del.type = 'button';
       del.onclick = () => {
-        if (!confirm('تحذف طلب ' + r.name + '؟ ما بيرجع بعد الحذف.')) return;
+        if (!confirm('تحذف طلب ' + (r.name || r.contact) + '؟ ما بيرجع بعد الحذف' + (r.files?.length ? '، وملفاته بتنحذف معه.' : '.'))) return;
         api('DELETE', 'requests/' + r.id).then(() => { all = all.filter(x => x !== r); draw(); }, fail);
       };
       actions.append(del);
       const when = r.created_at ? new Date(r.created_at).toLocaleString('ar', { dateStyle: 'medium', timeStyle: 'short' }) : '';
-      li.append(el('h2', r.name), el('time', when), Object.assign(el('div', r.contact, 'contact'), { dir: 'ltr' }), el('p', r.message, 'text'), picked, stages, app, actions);
+      li.append(el('h2', r.name || 'زائر بدون اسم'), el('time', when), Object.assign(el('div', r.contact, 'contact'), { dir: 'ltr' }), el('p', r.message, 'text'), picked, files, stages, app, actions);
       return li;
     }));
   };

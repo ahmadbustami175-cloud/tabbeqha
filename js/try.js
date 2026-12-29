@@ -64,11 +64,7 @@
     else if (a === 'accept') { s.accepted = true; t.outerHTML = tx('d.accepted', 'span', 'ok'); }
   });
   page.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => { s.kind = b.dataset.k; centre(); move(() => start()); }));
-  q('.tr-go').onclick = () => {
-    const m = document.getElementById('m');
-    if (!m.value || m.dataset.auto) { m.value = T('tr.msg.' + s.kind); m.dataset.auto = 1; }
-    go(4);
-  };
+  q('.tr-go').onclick = () => window.openIdea({ work: s.kind });
   // تبديل اللغة أو فتح القسم: منعيد رسم نفس الشاشة
   addEventListener('pick', () => { if (cur.k !== s.kind) { s.kind = cur.k; start(); } else render(); note.classList.remove('on'); });
   new ResizeObserver(fit).observe(page);

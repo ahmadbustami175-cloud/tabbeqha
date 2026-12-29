@@ -1,6 +1,6 @@
 // المحتوى المحفوظ: تعديلات النصوص والمشاريع المضافة
 (() => {
-  const page = document.querySelectorAll('.page')[2];
+  const page = document.querySelector('.works').closest('.page');
   window.siteData = { projects: [] };
   let last = '';
   const pick = (p, f) => (I18N.lang === 'en' && p[f + '_en']) || p[f + '_ar'];
@@ -28,6 +28,7 @@
   window.loadContent = async () => {
     try {
       const data = await api('GET', 'public');
+      window.canUpload = data.files === true; dispatchEvent(new Event('uploads'));
       const next = JSON.stringify(data);
       if (next === last) return;
       const plain = !last && !data.projects.length && JSON.stringify(data.content) === JSON.stringify(I18N.edits);

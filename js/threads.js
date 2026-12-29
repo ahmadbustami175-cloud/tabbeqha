@@ -43,7 +43,7 @@
   addEventListener('scroll', () => scrolled = performance.now(), { capture: true, passive: true });
   const run = () => { last = -1e9; scrolled = -1e9; if (!frame) frame = requestAnimationFrame(loop); };
 
-  // الوضوح: 1 بأول وآخر قسم بالترحيب، نص بالباقي و"جرّب" و"شغلنا"، وربع بالأقسام اللي فيها قراءة
+  // الوضوح: 1 بأول وآخر قسم بالترحيب، نص بالباقي والرئيسية و"جرّب" و"شغلنا"، وربع بالأقسام اللي فيها قراءة
   const level = () => {
     let v = 1;
     if (!welcome.hidden) {
@@ -52,7 +52,7 @@
       v = on('.whero') || on('.wfoot') ? 1 : .5;
     } else {
       const page = [...document.querySelectorAll('.page')].findIndex(p => !p.hidden);
-      v = page === 0 || page === 2 ? .5 : .25;
+      v = [0, 1, 3].includes(page) ? .5 : .25;
     }
     if (c.style.opacity !== String(v)) c.style.opacity = v;
   };

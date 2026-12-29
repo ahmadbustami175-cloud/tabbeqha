@@ -44,7 +44,7 @@
     show(true);
   }, 2500);
   // كبسة عالتلفون: قسم "جرّب" بنفس النوع
-  const enter = () => { const kind = order[shown]; document.getElementById('skip').click(); go(0); pick(kind); };
+  const enter = () => { const kind = order[shown]; document.getElementById('skip').click(); go(1); pick(kind); };
   ph.addEventListener('click', enter);
   ph.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enter(); } });
   function title() {

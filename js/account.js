@@ -76,6 +76,7 @@
   }
 
   function draw() {
+    dispatchEvent(new Event('mine')); // الرئيسية بترسم "أفكارك" من نفس البيانات
     icon();
     panel.setAttribute('aria-label', T('me.title'));
     if (panel.hidden) return;
@@ -84,7 +85,7 @@
     const parts = [];
     if (user) {
       parts.push(el('div', { className: 'me-who' }, el('span', { className: 'me-av' }, avatar()), el('strong', { textContent: user.displayName || user.email, dir: 'auto' })),
-        mine(), button('me.new', 'me-btn main', () => { close(); go(4); document.getElementById('n').focus({ preventScroll: true }); }),
+        mine(), button('me.new', 'me-btn main', () => { close(); window.openIdea(); }),
         settings(), button('signout', 'me-btn', () => { close(); document.getElementById('signout').click(); }));
     } else if (user === undefined && remembered()) {
       parts.push(mine(), settings());
@@ -99,7 +100,7 @@
   async function load() {
     if (!user) return;
     const who = user, id = ++asked;
-    data = null; failed = false; draw();
+    failed = false; draw();
     try {
       await claims();
       const got = await api('GET', 'mine');
@@ -111,6 +112,8 @@
     }
     draw();
   }
+
+  window.Mine = { load, get: () => ({ user, data, failed, waiting: user === undefined && remembered() }) };
 
   function place() {
     panel.style.left = panel.style.top = panel.style.maxHeight = '';
@@ -172,7 +175,7 @@
     })().finally(() => { claiming = null; });
   }
 
-  // بعد إرسال الفورم بدون دخول
+  // بعد إرسال فكرة بدون دخول
   const follow = document.getElementById('follow'), say = follow.querySelector('p'), go1 = follow.querySelector('button');
   go1.onclick = () => window.googleSignIn(key => { say.dataset.t = key || 'me.follow'; say.textContent = T(say.dataset.t); });
   window.ideaSaved = r => {
@@ -181,7 +184,6 @@
     if (window.currentUser) return claims();
     say.dataset.t = 'me.follow'; say.textContent = T('me.follow'); go1.hidden = false; follow.hidden = false;
   };
-  document.getElementById('f').addEventListener('input', () => { follow.hidden = true; });
 
   addEventListener('user', () => {
     const next = window.currentUser, changed = next?.uid !== user?.uid;
@@ -192,7 +194,7 @@
         if (follow.hidden || window.currentUser !== user) return;
         say.dataset.t = stored().length ? 'me.nolink' : 'me.linked'; say.textContent = T(say.dataset.t); go1.hidden = true;
       });
-      if (!panel.hidden) load();
+      load();
     } else follow.hidden = true;
     draw(); if (!panel.hidden) place();
   });

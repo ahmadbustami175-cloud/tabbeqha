@@ -17,7 +17,7 @@ svg.bulb path:first-child{fill:var(--ac)} svg.bulb path:last-child{stroke:var(--
 html.wait body{visibility:hidden}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;flex:none}
 .tabs{display:flex;gap:4px;background:var(--soft);padding:5px;border-radius:16px}
-.tabs button{min-height:42px;padding:0 18px;border:0;border-radius:12px;background:none;font-size:14px;font-weight:500}
+.tabs button{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:none;font-size:14px;font-weight:500}
 .tabs button[aria-current=page]{background:var(--ac);color:var(--on);font-weight:800}
 /* clip: حركة دخول القسم ما بتوسّع الصفحة على الموبايل (كانت تخفي شريط الأقسام) */
 main{flex:1;min-height:0;position:relative;overflow-x:clip}
@@ -121,7 +121,7 @@ header{padding:10px 16px}
 @media(prefers-reduced-motion:reduce){.whero{height:auto}.wl{position:relative}#wsteps li{opacity:1;transform:none;transition:none}.wph2 .ios-body.swap>*{animation:none}.wend .bulb path:first-child{fill:var(--ac)}.wend .bulb{opacity:1;transform:none;transition:none}}
 
 /* زر اللغة */
-.lang{min-height:40px;min-width:44px;padding:0 12px;font:800 13px/1 Alexandria,Tahoma,sans-serif;white-space:nowrap}
+.lang{min-height:44px;min-width:44px;padding:0 12px;font:800 13px/1 Alexandria,Tahoma,sans-serif;white-space:nowrap}
 header .lang{margin-inline-start:auto;border-radius:14px}
 header #mode{margin-inline-start:0}
 .wlogo .lang{margin-inline-start:auto;margin-block:-9px;background:none;color:var(--fg);border:2px solid var(--line);border-radius:12px;cursor:pointer}
@@ -135,7 +135,7 @@ header #mode{margin-inline-start:0}
 .pimg{justify-self:center;max-width:100%;max-height:60vh;border-radius:18px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.22))}
 /* أدوات صاحب الموقع */
 .adminbar{position:fixed;z-index:60;bottom:12px;left:12px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 24px);padding:6px;background:var(--soft);border:2px solid var(--line);border-radius:16px}
-.adminbar button,.adminbar a,.acts button,dialog.admin button{font:500 13px/1.4 Alexandria,Tahoma,sans-serif;color:var(--fg);background:var(--bg);border:2px solid var(--line);border-radius:10px;min-height:38px;padding:4px 12px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.adminbar button,.adminbar a,.acts button,dialog.admin button{font:500 13px/1.4 Alexandria,Tahoma,sans-serif;color:var(--fg);background:var(--bg);border:2px solid var(--line);border-radius:10px;min-height:44px;padding:4px 12px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
 .adminbar button[aria-pressed=true],dialog.admin button.main{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:800}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 body.editing [data-t],body.editing [data-tp],body.editing [data-tk]{outline:2px dashed var(--fg);outline-offset:1px;cursor:text}
@@ -180,7 +180,7 @@ body:has(#welcome:not([hidden])) .adminbar{bottom:128px}
 
 .ios-status{font-size:max(9px,5.6cqw)}
 @media(max-width:819px) and (max-height:760px){.wl{padding-top:12px}.wstage{inset-block-start:54px}.wtext p{font-size:14px;line-height:1.5}}
-.install{min-height:40px;padding:0 12px;font:800 13px/1 Alexandria,Tahoma,sans-serif;white-space:nowrap;cursor:pointer}
+.install{min-height:44px;padding:0 12px;font:800 13px/1 Alexandria,Tahoma,sans-serif;white-space:nowrap;cursor:pointer}
 .install[hidden]{display:none}
 header .install{margin-inline-start:auto;border-radius:14px}
 header .install:not([hidden])~.lang{margin-inline-start:0}

@@ -11,7 +11,7 @@
 
   const list = document.getElementById('steps');
   if (!list) return;
-  const wrap = list.parentElement, page = wrap.closest('.page'), btn = page.querySelector('button[data-p]');
+  const wrap = list.parentElement, page = wrap.closest('.page'), btn = page.querySelector('button[data-idea]');
   const root = document.documentElement, welcome = document.getElementById('welcome');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const OUT = 'cubic-bezier(0.23, 1, 0.32, 1)', MOVE = 'cubic-bezier(0.77, 0, 0.175, 1)', BACK = 'cubic-bezier(0.65, 0, 0.35, 1)';

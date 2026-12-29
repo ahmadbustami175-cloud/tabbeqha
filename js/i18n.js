@@ -7,7 +7,7 @@ const STRINGS = {
   'w.how': ['من الفكرة للتسليم.', 'From idea to delivery.'], 'w.turn': ['دورك الآن.', 'Your turn now.'], 'w.send': ['ابعتلنا فكرتك، ولو بسطرين.', 'Send us your idea, even two lines.'],
   signin: ['ادخل بحساب Google', 'Sign in with Google'], skip: ['شوف كيف بيطلع تطبيقك', 'See how your app could look'], signout: ['تسجيل خروج', 'Sign out'],
   'mode.name': ['الوضع الغامق', 'Dark mode'],
-  'tab.idea': ['جرّب', 'Try it'], 'tab.work': ['شغلنا', 'Our work'], 'tab.how': ['كيف منشتغل', 'Process'], 'tab.send': ['ابعت فكرتك', 'Send idea'],
+  'tab.home': ['الرئيسية', 'Home'], 'tab.idea': ['جرّب', 'Try it'], 'tab.work': ['شغلنا', 'Our work'], 'tab.how': ['كيف منشتغل', 'Process'], 'tab.send': ['ابعت فكرتك', 'Send idea'],
   'idea.title': ['شو شغلك؟', 'What do you do?'], 'idea.sub': ['اختار، وشوف كيف ممكن تطلع شاشتك.', 'Pick one and see how your screen could look.'],
   'k.shop': ['محل', 'Shop'], 'k.salon': ['صالون', 'Salon'], 'k.food': ['مطعم', 'Restaurant'], 'k.other': ['شيء آخر', 'Other'],
   'other.q': ['شو هو؟', 'What is it?'], 'other.ph': ['مثلاً: عيادة، نادي، مكتب عقاري', 'e.g. clinic, gym, real estate office'], 'other.msg': ['بدي موقع أو تطبيق لـ ', 'I want a website or app for '],
@@ -124,6 +124,39 @@ const STRINGS = {
   'me.s.new': ['وصلتنا', 'Received'], 'me.s.agreed': ['اتفقنا', 'Agreed'], 'me.s.sample': ['النموذج جاهز', 'Sample ready'], 'me.s.started': ['بدأنا الشغل', 'Work started'], 'me.s.ready': ['جاهز', 'Ready'],
   'me.follow': ['ادخل بحساب Google عشان تتابع فكرتك', 'Sign in with Google to follow your idea'], 'me.linked': ['فكرتك صارت بحسابك، بتشوفها من أيقونة الحساب.', 'Your idea is in your account. Open the account icon to see it.'],
   'me.nolink': ['دخلت، بس ما قدرنا نربط الفكرة هلأ. افتح أيقونة الحساب لنجرّب كمان.', 'You are signed in, but we could not link the idea yet. Open the account icon to retry.'],
+  // ===== الصفحة الرئيسية =====
+  'h.t1': ['احكيلنا فكرتك،', 'Tell us your idea,'], 'h.t2': ['وإحنا منطبّقها.', 'and we build it.'], 'h.label': ['فكرتك', 'Your idea'],
+  'h.ph': ['بدي موقع لمطعمي فيه منيو بالصور، والزبون بيطلب من طاولته', 'I want a site for my restaurant with a photo menu, where guests order from their table'],
+  'h.colors': ['ألوان التطبيق', 'App colors'], 'h.vibe': ['شو طابعه؟', 'What should it feel like?'], 'h.must': ['مطلوب', 'Required'], 'h.ours': ['منختارها إلك', 'We will pick them for you'],
+  'h.contact': ['وين نرد عليك؟', 'Where do we reply?'], 'h.contact.ph': ['واتساب مع رمز الدولة، أو إيميل', 'Email, or WhatsApp with +code'],
+  'h.picked': ['من اختياراتك:', 'From your choices:'], 'h.picked.x': ['شيل الاختيارات', 'Clear these choices'],
+  'h.add': ['ضيف', 'Add'], 'h.addwhat': ['صور أو ملفات', 'photos or files'], 'h.photos': ['صور', 'Photos'], 'h.files': ['ملفات', 'Files'], 'h.folder': ['فولدر كامل', 'A whole folder'],
+  'h.mood': ['هيك ممكن يكون الجو العام', 'This could be the overall mood'],
+  'h.x1': ['حجز مواعيد لصالون', 'Salon booking'], 'h.x2': ['منيو لمطعم', 'Restaurant menu'], 'h.x3': ['كتالوج لمحل ملابس', 'Clothing shop catalog'],
+  'h.f1': ['بدي حجز مواعيد لصالون', 'I want booking for a salon'], 'h.f2': ['بدي منيو لمطعم', 'I want a menu for a restaurant'], 'h.f3': ['بدي كتالوج لمحل ملابس', 'I want a catalog for a clothing shop'],
+  'h.k.food': ['مطعمك', 'Your restaurant'], 'h.d.food': ['أطيب برغر، بيوصلك سخن', 'The best burger, delivered hot'], 'h.c.food': ['اطلب هلأ', 'Order now'],
+  'h.k.salon': ['صالونك', 'Your salon'], 'h.d.salon': ['احجز دورك بدقيقة', 'Book your turn in a minute'], 'h.c.salon': ['احجز موعدك', 'Book your visit'],
+  'h.k.shop': ['محلك', 'Your shop'], 'h.d.shop': ['وصل جديد لهالموسم', 'New in this season'], 'h.c.shop': ['شوف القطع', 'See the pieces'],
+  'h.k.other': ['تطبيقك', 'Your app'], 'h.d.other': ['فكرتك بين إيدين زباينك', 'Your idea in your customers’ hands'], 'h.c.other': ['ابدأ', 'Start'],
+  'h.want.page': ['بدي صفحة تعريف', 'I want an intro page'], 'h.want.catalog': ['بدي كتالوج أو منيو', 'I want a catalog or menu'], 'h.want.booking': ['بدي حجز مواعيد', 'I want booking'], 'h.want.accounts': ['بدي تطبيق بحسابات', 'I want an app with accounts'],
+  'h.for.shop': ['لمحلي', 'for my shop'], 'h.for.salon': ['لصالوني', 'for my salon'], 'h.for.food': ['لمطعمي', 'for my restaurant'], 'h.for.other': ['لشغلي', 'for my business'], 'h.budget': ['ميزانيتي:', 'My budget:'],
+  'h.e.text': ['اكتب فكرتك أول، ولو بسطرين.', 'Write your idea first, even two lines.'], 'h.e.color': ['ضل الألوان، اختار وحدة أو خلينا نختارها إلك.', 'Colors are missing. Pick one, or let us choose.'],
+  'h.e.vibe': ['ضل الطابع: فخم، هادي، ولا جريء؟', 'The feel is missing: elegant, calm or bold?'], 'h.e.contact': ['ضل وين نرد عليك: واتساب أو إيميل.', 'Where we reply is missing: WhatsApp or email.'],
+  'h.e.code': ['ضيف رمز الدولة للرقم، مثلاً \u2066+962\u2069.', 'Add the country code to the number, for example +962.'], 'h.e.bad': ['اكتب إيميل صحيح، أو رقم واتساب مع رمز الدولة.', 'Enter a valid email, or a WhatsApp number with its country code.'],
+  'h.e.count': ['هدول {n} ملف، والحد {m}. خفّفهم، أو حطهم بملف zip واحد.', 'That is {n} files and the limit is {m}. Remove some, or put them in one zip file.'],
+  'h.e.type': ['ما منقدر نستقبل هالنوع: {n}', 'We cannot accept this type: {n}'], 'h.e.size': ['هالملف أكبر من 10MB: {n}', 'This file is over 10MB: {n}'], 'h.e.read': ['ما قدرنا نقرا الملفات. جرّب من زر "ضيف".', 'We could not read the files. Try the Add button.'],
+  'h.e.full': ['مكان الملفات مش متاح هلأ. شيل الملفات وابعت فكرتك، ومنطلبها منك.', 'File storage is unavailable right now. Remove the files and send your idea, and we will ask you for them.'],
+  'h.prep': ['عم نجهّز الصور...', 'Preparing photos...'], 'h.up': ['عم نرفع الملفات: {n} من {m}', 'Uploading files: {n} of {m}'], 'h.remove': ['شيل', 'Remove'],
+  'h.got': ['وصلتنا فكرتك.', 'We got your idea.'], 'h.about': ['، سعر تقريبي', ', estimated price'], 'h.special': ['فكرتك خاصة', 'Your idea is one of a kind'], 'h.quote': ['منعطيك سعرها', 'We will send you a price'],
+  'h.n1': ['حدا منا بيقرا فكرتك', 'One of us reads your idea'], 'h.n1d': ['مش رد آلي، وممكن نسألك كم سؤال', 'No automatic reply, and we may ask a few questions'],
+  'h.n2': ['منبعثلك السعر والمدة', 'We send you the price and timing'], 'h.n2d': ['قبل أي دفعة', 'Before any payment'],
+  'h.n3': ['بتشوف أول شاشة ببلاش', 'You see the first screen for free'], 'h.n3d': ['عجبتك؟ منبدأ. ما عجبتك؟ ولا التزام.', 'Like it? We start. If not, no commitment.'],
+  'h.wa': ['وين بتحب نرد عليك؟', 'Where would you like our reply?'], 'h.wa.opt': ['اختياري، وإلا منرد على إيميلك', 'Optional, otherwise we use your email'], 'h.wa.ph': ['رقم واتساب', 'WhatsApp number'], 'h.wa.go': ['تمام', 'OK'],
+  'h.wa.ok': ['تمام، منحكي معك على هالرقم.', 'Great, we will message you on this number.'], 'h.wa.bad': ['اكتب رقم صحيح عشان نقدر نرد عليك.', 'Enter a valid number so we can reply.'], 'h.wa.fail': ['ما انحفظ الرقم، جرّب كمان مرة.', 'The number was not saved, please try again.'],
+  'h.again': ['ابعت فكرة ثانية', 'Send another idea'],
+  'h.ideas': ['أفكارك', 'Your ideas'], 'h.apps': ['تطبيقاتك', 'Your apps'], 'h.join': ['ادخل عشان تتابع أفكارك', 'Sign in to follow your ideas'], 'h.first': ['أول فكرة إلك بتطلع هون', 'Your first idea will show up here'],
+  'h.got.on': ['استلمته', 'Delivered'], 'h.nofile': ['ما انفتح، جرّب كمان', 'Could not open, try again'],
+  'h.s.new': ['وصلتنا، منرد عليك قريباً', 'Received, we will reply soon'], 'h.s.agreed': ['اتفقنا على السعر، منجهّز النموذج', 'Price agreed, preparing the sample'], 'h.s.sample': ['النموذج جاهز، شوفه وقلّنا رأيك', 'The sample is ready, tell us what you think'], 'h.s.started': ['بدأنا الشغل', 'Work started'], 'h.s.ready': ['جاهز', 'Ready'],
   'c.more': ['وأي خدمة تانية', 'And any other service'],
   'w.phone': ['جرّب تطبيق {x}', 'Try the {x} app'],
   'c.shop': ['محل: البضاعة والطلب', 'Shop: products and orders'], 'c.food': ['مطعم: المنيو والطلبات', 'Restaurant: menu and orders'],
@@ -146,7 +179,8 @@ function applyText() {
   document.title = T('title');
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = T(e.dataset.t));
   document.querySelectorAll('[data-tp]').forEach(e => e.placeholder = T(e.dataset.tp));
-  document.querySelectorAll('[data-ta]').forEach(e => e.alt = T(e.dataset.ta));
+  // الصور إلها alt، والأزرار إلها aria-label
+  document.querySelectorAll('[data-ta]').forEach(e => e.tagName === 'IMG' ? e.alt = T(e.dataset.ta) : e.setAttribute('aria-label', T(e.dataset.ta)));
   document.querySelectorAll('.lang').forEach(b => { b.textContent = I18N.lang === 'ar' ? (b.closest('.wlogo') ? 'English' : 'EN') : 'عربي'; b.lang = I18N.lang === 'ar' ? 'en' : 'ar'; });
 }
 function redraw() { applyText(); dispatchEvent(new Event('langchange')); }

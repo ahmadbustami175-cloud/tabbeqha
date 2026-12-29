@@ -21,7 +21,7 @@
   addEventListener('resize', ask);
   frame();
 
-  // "ابعت فكرتك" و"كيف منشتغل": منسكّر الترحيب ومنفتح القسم
+  // "كيف منشتغل": منسكّر الترحيب ومنفتح القسم ("ابعت فكرتك" بـ home.js)
   foot.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
     document.getElementById('skip').click();
     document.querySelector('.tabs [data-p="' + b.dataset.go + '"]').click();
