@@ -237,12 +237,10 @@
   }
 
   // ===== الإرسال =====
-  // الإيميل بالعربي دايماً، لأنه إلك مش للزائر
+  // الإيميل بالعربي دايماً، لأنه إلك مش للزائر. JSON مش FormData: معها أسماء الخانات العربية بتوصل مخربطة
   function mail(fields) {
-    const data = new FormData();
-    data.append('access_key', WEB3FORMS_KEY);
-    for (const [k, v] of Object.entries(fields)) if (v) data.append(k, v);
-    return fetch('https://api.web3forms.com/submit', { method: 'POST', body: data, keepalive: true, signal: AbortSignal.timeout(15000) }).then(r => r.json()).then(j => { if (j.success !== true) throw new Error('mail'); });
+    const body = JSON.stringify({ access_key: WEB3FORMS_KEY, ...Object.fromEntries(Object.entries(fields).filter(([, v]) => v)) });
+    return fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body, keepalive: true, signal: AbortSignal.timeout(15000) }).then(r => r.json()).then(j => { if (j.success !== true) throw new Error('mail'); });
   }
   const state = on => { busy = on; form.setAttribute('aria-busy', on); sendBtn.dataset.t = on ? 'f.sending' : 'tab.send'; sendBtn.textContent = T(sendBtn.dataset.t); text.readOnly = contact.readOnly = on; };
   form.onsubmit = async e => {

@@ -21,7 +21,6 @@ function pick(k) {
   $$('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
   dispatchEvent(new Event('pick'));
 }
-$('#m').oninput = () => delete $('#m').dataset.auto;
 const pages = $$('.page'), tabs = $$('.tabs [data-p]');
 function go(p) {
   // القسم اللي بعده بيجي من جهة نهاية السطر (الشمال بالعربي، اليمين بالإنجليزي)
@@ -37,37 +36,10 @@ function steps() {
 }
 $$('button[data-p]').forEach(b => b.onclick = () => go(+b.dataset.p));
 $$('[data-k]').forEach(b => b.onclick = () => pick(b.dataset.k));
-// زر الإرسال: بينطوي وقت الإرسال، وبتطير الطيارة بس لما توصل الفكرة فعلاً
-const send = (state, key) => {
-  const go = $('#go'), t = go.querySelector('.send-t');
-  go.dataset.state = state; t.dataset.t = key; t.textContent = T(key);
-};
-$('#f').oninput = () => { if ($('#go').dataset.state === 'ok' || $('#go').dataset.state === 'fail') { send('', 'f.go'); $('#msg').textContent = ''; } };
-$('#f').onsubmit = async e => {
-  e.preventDefault(); const msg = $('#msg'), f = e.target;
-  if ($('#go').disabled) return;
-  if (!WEB3FORMS_KEY) { msg.textContent = T('f.off'); return; }
-  $('#go').disabled = true; send('sending', 'f.go'); msg.textContent = T('f.sending');
-  const folded = new Promise(r => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700));
-  try {
-    const data = new FormData(f), extra = window.calcExtra?.(data) || '', idea = Object.fromEntries(data); data.append('access_key', WEB3FORMS_KEY);
-    // بقاعدة البيانات اختيارات الحاسبة بأعمدة لحالها
-    Object.assign(idea, { message: idea.message.slice(0, 3000), work: extra ? idea['شغله'] : '', need: extra ? idea['شو بده'] : '', price: extra ? idea['السعر'] : '', budget: extra ? idea['الميزانية'] || '' : '' });
-    // الإيميل (Web3Forms) ولوحة التحكم (قاعدة البيانات): أول واحد بيزبط بيكفي، و"ما وصلت" بس إذا فشلوا الاتنين
-    const mail = fetch('https://api.web3forms.com/submit', { method: 'POST', body: data, signal: AbortSignal.timeout(15000) }).then(r => r.json()).then(j => { if (j.success !== true) throw 0; });
-    const saved = api('POST', 'requests', idea);
-    saved.then(r => window.ideaSaved?.(r), () => {});
-    await Promise.any([mail, saved]);
-    await folded;
-    f.reset(); send('ok', 'f.done'); msg.textContent = T('f.ok');
-  } catch (err) { await folded; send('fail', 'f.retry'); msg.textContent = T('f.fail'); }
-  $('#go').disabled = false;
-};
 function start(d) {
   Object.assign(cur, d || {});
   paint(); pick(cur.k); steps(); go(cur.p);
-  if (d && d.form) ['n','c','m'].forEach((id, i) => $('#' + id).value = d.form[i]);
 }
-addEventListener('langchange', () => { paint(); pick(cur.k); steps(); $('#msg').textContent = ''; });
-window.claude?.hot?.snapshot(() => ({ ...cur, form: ['n','c','m'].map(id => $('#' + id).value) }));
+addEventListener('langchange', () => { paint(); pick(cur.k); steps(); });
+window.claude?.hot?.snapshot(() => ({ ...cur }));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
