@@ -52,10 +52,13 @@ $('#f').onsubmit = async e => {
   const folded = new Promise(r => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700));
   try {
     const data = new FormData(f), extra = window.calcExtra?.(data) || '', idea = Object.fromEntries(data); data.append('access_key', WEB3FORMS_KEY);
-    idea.message = (idea.message.slice(0, 3000 - extra.length) + extra).trim();
+    // بقاعدة البيانات اختيارات الحاسبة بأعمدة لحالها
+    Object.assign(idea, { message: idea.message.slice(0, 3000), work: extra ? idea['شغله'] : '', need: extra ? idea['شو بده'] : '', price: extra ? idea['السعر'] : '', budget: extra ? idea['الميزانية'] || '' : '' });
     // الإيميل (Web3Forms) ولوحة التحكم (قاعدة البيانات): أول واحد بيزبط بيكفي، و"ما وصلت" بس إذا فشلوا الاتنين
     const mail = fetch('https://api.web3forms.com/submit', { method: 'POST', body: data, signal: AbortSignal.timeout(15000) }).then(r => r.json()).then(j => { if (j.success !== true) throw 0; });
-    await Promise.any([mail, api('POST', 'requests', idea)]);
+    const saved = api('POST', 'requests', idea);
+    saved.then(r => window.ideaSaved?.(r), () => {});
+    await Promise.any([mail, saved]);
     await folded;
     f.reset(); send('ok', 'f.done'); msg.textContent = T('f.ok');
   } catch (err) { await folded; send('fail', 'f.retry'); msg.textContent = T('f.fail'); }

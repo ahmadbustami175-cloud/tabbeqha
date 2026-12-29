@@ -28,13 +28,16 @@
     out.hidden = !user;
     show(!user && !skipped());
     window.onUser?.(user);
+    dispatchEvent(new Event('user'));
   };
 
   let signIn = null, failed = false;
   window.previewWelcome = () => show(true);
+  // الدخول من قائمة الحساب ومن بعد الإرسال: say بياخذ مفتاح النص اللي لازم يطلع
+  window.googleSignIn = say => signIn ? signIn(say) : say(!window.FIREBASE_CONFIG.apiKey ? 'a.off' : failed ? 'a.load' : 'a.wait');
   $('skip').onclick = () => { store('sessionStorage', 'skipped', '1'); show(false); };
   $('signin').onclick = () => {
-    if (signIn) return signIn();
+    if (signIn) return signIn(key => { msg.textContent = key ? T(key) : ''; });
     msg.textContent = T(!window.FIREBASE_CONFIG.apiKey ? 'a.off' : failed ? 'a.load' : 'a.wait');
   };
 
@@ -51,13 +54,13 @@
     auth.languageCode = I18N.lang;
     window.getToken = async () => auth.currentUser ? auth.currentUser.getIdToken() : null;
     a.onAuthStateChanged(auth, user => { clearTimeout(timer); msg.textContent = ''; render(user); });
-    signIn = () => {
-      msg.textContent = '';
+    signIn = say => {
+      say('');
       // لازم تنفتح النافذة مباشرة مع الكبسة، وإلا المتصفح بيمنعها
       a.signInWithPopup(auth, new a.GoogleAuthProvider()).catch(err => {
         const code = err && err.code;
         if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return;
-        msg.textContent = T(code === 'auth/popup-blocked' ? 'a.blocked' : 'a.fail');
+        say(code === 'auth/popup-blocked' ? 'a.blocked' : 'a.fail');
       });
     };
     out.onclick = () => { store('sessionStorage', 'skipped', null); a.signOut(auth); };
