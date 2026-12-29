@@ -13,7 +13,7 @@ const STRINGS = {
   'other.q': ['شو هو؟', 'What is it?'], 'other.ph': ['مثلاً: عيادة، نادي، مكتب عقاري', 'e.g. clinic, gym, real estate office'], 'other.msg': ['بدي موقع أو تطبيق لـ ', 'I want a website or app for '],
   'hk.title': ['Hallakak', 'Hallakak'], 'hk.desc': ['نموذج من تصميمنا لمحل حلاقة: الزبون بيختار حلاقه ووقته، وصاحب المحل بيشوف الحجز فوراً.', 'A sample we designed for a barbershop: customers pick their barber and time, and the owner sees the booking right away.'],
   'hk.try': ['افتحه وجرّب', 'Open and try it'], 'hk.foot': ['جرّب Hallakak', 'Try Hallakak'],
-  'hk.alt1': ['موقع Hallakak على الكمبيوتر', 'The Hallakak site on a computer'], 'hk.alt2': ['شاشة الزبون في Hallakak على الموبايل', 'The customer screen in Hallakak on a phone'], 'hk.alt3': ['شاشة صاحب المحل في Hallakak على الموبايل', 'The shop owner screen in Hallakak on a phone'], 'p.try': ['جرّب', 'Try'],
+  'hk.alt1': ['شاشة الزبون في Hallakak على الموبايل', 'The customer screen in Hallakak on a phone'], 'hk.alt2': ['شاشة صاحب المحل في Hallakak على الموبايل', 'The shop owner screen in Hallakak on a phone'], 'p.try': ['جرّب', 'Try'],
   'install': ['تثبيت', 'Install'], 'install.title': ['ثبّت طبّقها على موبايلك', 'Install Tabbeqha on your phone'],
   'install.s1': ['اكبس زر المشاركة بالمتصفح.', 'Tap the Share button in your browser.'], 'install.s2': ['اختار "إضافة إلى الشاشة الرئيسية".', 'Choose "Add to Home Screen".'],
   'install.s3': ['اكبس "إضافة".', 'Tap "Add".'], 'install.ok': ['تمام', 'Got it'],
